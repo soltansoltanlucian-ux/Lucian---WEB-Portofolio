@@ -22,8 +22,8 @@ export default function HomePanel({ onNavigate }: HomePanelProps) {
 
   const imageScale = useTransform(
     scrollYProgress,
-    [0, 0.45, 1],
-    shouldReduceMotion ? [1, 1, 1] : [1, 1.055, 1.14],
+    [0, 0.65, 1],
+    shouldReduceMotion ? [1, 1, 1] : [1, 1.06, 1.14],
   );
   const imageY = useTransform(
     scrollYProgress,
@@ -32,28 +32,28 @@ export default function HomePanel({ onNavigate }: HomePanelProps) {
   );
   const imageOpacity = useTransform(
     scrollYProgress,
-    [0, 0.62, 1],
-    shouldReduceMotion ? [1, 1, 1] : [1, 0.92, 0],
+    [0, 0.76, 1],
+    shouldReduceMotion ? [1, 1, 1] : [1, 1, 0],
   );
   const veilOpacity = useTransform(
     scrollYProgress,
-    [0, 0.35, 0.82, 1],
-    shouldReduceMotion ? [0, 0, 0, 0] : [0, 0.08, 0.76, 1],
+    [0, 0.68, 0.92, 1],
+    shouldReduceMotion ? [0, 0, 0, 0] : [0, 0.08, 0.88, 1],
   );
   const helloY = useTransform(
     scrollYProgress,
-    [0, 0.5, 0.82],
-    shouldReduceMotion ? [0, 0, 0] : [0, -10, -20],
+    [0, 0.64, 0.9],
+    shouldReduceMotion ? [0, 0, 0] : [0, -6, -16],
   );
   const nameY = useTransform(
     scrollYProgress,
-    [0, 0.5, 0.82],
-    shouldReduceMotion ? [0, 0, 0] : [0, 8, 16],
+    [0, 0.64, 0.9],
+    shouldReduceMotion ? [0, 0, 0] : [0, 5, 12],
   );
   const titleOpacity = useTransform(
     scrollYProgress,
-    [0, 0.62, 1],
-    shouldReduceMotion ? [1, 1, 1] : [1, 0.92, 0],
+    [0, 0.76, 1],
+    shouldReduceMotion ? [1, 1, 1] : [1, 1, 0],
   );
   const titleScale = useTransform(
     scrollYProgress,
@@ -62,7 +62,7 @@ export default function HomePanel({ onNavigate }: HomePanelProps) {
   );
 
   return (
-    <div className="relative">
+    <div className="relative pb-8 sm:pb-10 lg:pb-12">
       <section
         ref={heroRef}
         aria-labelledby="home-title"

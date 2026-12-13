@@ -86,7 +86,7 @@ export default function ServicesPanel({ onNavigate }: ServicesPanelProps) {
         </p>
       </motion.div>
 
-      <div className="divide-y divide-[#26262A] border-y border-[#26262A]">
+      <div className="divide-y divide-[#26262A] border-t border-[#26262A]">
         {services.filter((service) => service.available).map((service, index) => (
           <motion.article
             key={service.id}

@@ -170,7 +170,7 @@ export default function WorkPanel() {
               role="dialog"
               aria-modal="true"
               aria-labelledby="lightbox-title"
-              className="relative flex h-[calc(100svh-1.5rem)] w-full max-w-6xl flex-col items-center sm:h-[calc(100svh-4rem)]"
+              className="relative flex max-h-[calc(100dvh-4rem)] w-full max-w-6xl flex-col items-center sm:h-[calc(100svh-4rem)] sm:max-h-none"
               onClick={(event) => event.stopPropagation()}
             >
               <button
@@ -199,9 +199,9 @@ export default function WorkPanel() {
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: shouldReduceMotion ? 0 : 0.16 }}
-                className="flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-md border border-[#26262A] bg-[#141417]"
+                className="flex min-h-0 w-full flex-none flex-col overflow-hidden rounded-md border border-[#26262A] bg-[#141417] sm:flex-1"
               >
-                <div className="custom-scrollbar min-h-0 w-full flex-1 overflow-x-hidden overflow-y-auto">
+                <div className="custom-scrollbar max-h-[54svh] w-full flex-none overflow-x-hidden overflow-y-auto sm:min-h-0 sm:max-h-none sm:flex-1">
                   <img src={projects[lightboxIndex].fullImage || projects[lightboxIndex].image} alt={projects[lightboxIndex].title} className="mx-auto block h-auto w-full object-contain" />
                 </div>
                 <div className="flex flex-col gap-3 border-t border-[#26262A] px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">

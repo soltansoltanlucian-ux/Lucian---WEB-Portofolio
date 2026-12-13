@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
 import type { ReactElement } from "react";
 import Sidebar, { type SectionId } from "./Sidebar";
@@ -13,6 +13,8 @@ export default function DashboardLayout() {
   const [activeSection, setActiveSection] = useState<SectionId>("home");
   const [selectedService, setSelectedService] = useState<string | undefined>(undefined);
   const shouldReduceMotion = useReducedMotion();
+  const navigationTarget = useRef<number | null>(null);
+  const navigationSettleTimer = useRef<number | null>(null);
 
   const handleNavigate = useCallback((section: SectionId, service?: string) => {
     setActiveSection(section);
@@ -21,11 +23,15 @@ export default function DashboardLayout() {
     if (!target) return;
 
     const headerHeight = document.querySelector<HTMLElement>("header")?.getBoundingClientRect().height ?? 0;
-    const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top - headerHeight - 8);
+    const requestedTop = Math.max(0, window.scrollY + target.getBoundingClientRect().top - headerHeight - 8);
+    const top = Math.min(requestedTop, Math.max(0, document.documentElement.scrollHeight - window.innerHeight));
+    navigationTarget.current = top;
+    setActiveSection(section);
     window.scrollTo({
       top,
       behavior: shouldReduceMotion ? "auto" : "smooth",
     });
+    if (shouldReduceMotion || Math.abs(window.scrollY - top) < 2) navigationTarget.current = null;
   }, [shouldReduceMotion]);
 
   useEffect(() => {
@@ -42,6 +48,12 @@ export default function DashboardLayout() {
         frame = 0;
         const headerHeight = header.getBoundingClientRect().height;
         root.style.setProperty("--header-height", `${headerHeight}px`);
+        if (navigationTarget.current !== null) {
+          const atRequestedTarget = Math.abs(window.scrollY - navigationTarget.current) < 3;
+          const atPageEnd = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+          if (atRequestedTarget || atPageEnd) navigationTarget.current = null;
+          else return;
+        }
         // Keep a little room below the scroll landing offset so fractional
         // pixel rounding at the bottom of the page still activates the target.
         const activationLine = headerHeight + 24;
@@ -50,6 +62,7 @@ export default function DashboardLayout() {
           if (target.getBoundingClientRect().top <= activationLine) current = target;
           else break;
         }
+        if (window.scrollY + window.innerHeight >= root.scrollHeight - 2) current = targets[targets.length - 1];
         const id = current.getAttribute("data-portfolio-section") as SectionId | null;
         if (id) setActiveSection((active) => active === id ? active : id);
       });
@@ -57,15 +70,42 @@ export default function DashboardLayout() {
 
     const resizeObserver = new ResizeObserver(updateActiveSection);
     resizeObserver.observe(header);
-    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    const handleScroll = () => {
+      updateActiveSection();
+      if (navigationTarget.current === null) return;
+      if (navigationSettleTimer.current !== null) window.clearTimeout(navigationSettleTimer.current);
+      navigationSettleTimer.current = window.setTimeout(() => {
+        navigationTarget.current = null;
+        navigationSettleTimer.current = null;
+        updateActiveSection();
+      }, 160);
+    };
+    const interruptNavigation = () => {
+      if (navigationTarget.current === null) return;
+      navigationTarget.current = null;
+      if (navigationSettleTimer.current !== null) window.clearTimeout(navigationSettleTimer.current);
+      navigationSettleTimer.current = null;
+      updateActiveSection();
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(event.key)) interruptNavigation();
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("wheel", interruptNavigation, { passive: true });
+    window.addEventListener("touchstart", interruptNavigation, { passive: true });
+    window.addEventListener("keydown", handleKeyDown);
     window.addEventListener("resize", updateActiveSection);
     updateActiveSection();
 
     return () => {
-      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("wheel", interruptNavigation);
+      window.removeEventListener("touchstart", interruptNavigation);
+      window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("resize", updateActiveSection);
       resizeObserver.disconnect();
       if (frame) window.cancelAnimationFrame(frame);
+      if (navigationSettleTimer.current !== null) window.clearTimeout(navigationSettleTimer.current);
       if (previousHeaderHeight) root.style.setProperty("--header-height", previousHeaderHeight);
       else root.style.removeProperty("--header-height");
     };

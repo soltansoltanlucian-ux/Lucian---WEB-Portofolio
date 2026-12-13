@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import { sendContactEmail } from "@/lib/email";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 interface ContactPanelProps {
   preselectedService?: string;
@@ -112,24 +113,32 @@ export default function ContactPanel({ preselectedService, onClearService }: Con
           </div>
           <div>
             <label htmlFor="contact-project-type" className={labelClass}>Project Type</label>
-            <select id="contact-project-type" name="projectType" value={formData.projectType} onChange={handleChange} className={fieldClass}>
-              <option value="" className="bg-[#141417]">Select a service</option>
-              <option value="Product Landing Page" className="bg-[#141417]">Product Landing Page</option>
-              <option value="Label & Packaging Design" className="bg-[#141417]">Label &amp; Packaging Design</option>
-              <option value="Advertising Posters" className="bg-[#141417]">Advertising Posters</option>
-              <option value="Other" className="bg-[#141417]">Other</option>
-            </select>
+            <Select value={formData.projectType} onValueChange={(projectType) => setFormData((previous) => ({ ...previous, projectType }))}>
+              <SelectTrigger id="contact-project-type" className={`${fieldClass} text-left [&>svg]:transition-transform [&>svg]:duration-200 data-[state=open]:border-[#5A5953] data-[state=open]:bg-[#1C1C20] data-[state=open]:[&>svg]:rotate-180`}>
+                <SelectValue placeholder="Select a service" />
+              </SelectTrigger>
+              <SelectContent position="popper" align="start" sideOffset={8} className="z-[120] min-w-[var(--radix-select-trigger-width)] rounded-sm border-[#343438] bg-[#151517] p-1.5 text-[#F2F0EC] shadow-[0_18px_48px_rgba(0,0,0,0.55)] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:slide-in-from-top-1 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">
+                <SelectItem value="Product Landing Page" className="min-h-10 rounded-sm px-3 text-[13px] text-[#C8C5BE] focus:bg-[#242429] focus:text-[#F2F0EC]">Product Landing Page</SelectItem>
+                <SelectItem value="Label & Packaging Design" className="min-h-10 rounded-sm px-3 text-[13px] text-[#C8C5BE] focus:bg-[#242429] focus:text-[#F2F0EC]">Label &amp; Packaging Design</SelectItem>
+                <SelectItem value="Advertising Posters" className="min-h-10 rounded-sm px-3 text-[13px] text-[#C8C5BE] focus:bg-[#242429] focus:text-[#F2F0EC]">Advertising Posters</SelectItem>
+                <SelectItem value="Other" className="min-h-10 rounded-sm px-3 text-[13px] text-[#C8C5BE] focus:bg-[#242429] focus:text-[#F2F0EC]">Other</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
           <div>
             <label htmlFor="contact-budget" className={labelClass}>Budget</label>
-            <select id="contact-budget" name="budget" value={formData.budget} onChange={handleChange} className={fieldClass}>
-              <option value="" className="bg-[#141417]">Select budget range</option>
-              <option value="under-1500" className="bg-[#141417]">Under MDL 1,500</option>
-              <option value="1500-3500" className="bg-[#141417]">MDL 1,500 - 3,500</option>
-              <option value="3500-6500" className="bg-[#141417]">MDL 3,500 - 6,500</option>
-              <option value="6500-10000" className="bg-[#141417]">MDL 6,500 - 10,000</option>
-              <option value="10000+" className="bg-[#141417]">MDL 10,000+</option>
-            </select>
+            <Select value={formData.budget} onValueChange={(budget) => setFormData((previous) => ({ ...previous, budget }))}>
+              <SelectTrigger id="contact-budget" className={`${fieldClass} text-left [&>svg]:transition-transform [&>svg]:duration-200 data-[state=open]:border-[#5A5953] data-[state=open]:bg-[#1C1C20] data-[state=open]:[&>svg]:rotate-180`}>
+                <SelectValue placeholder="Select budget range" />
+              </SelectTrigger>
+              <SelectContent position="popper" align="start" sideOffset={8} className="z-[120] min-w-[var(--radix-select-trigger-width)] rounded-sm border-[#343438] bg-[#151517] p-1.5 text-[#F2F0EC] shadow-[0_18px_48px_rgba(0,0,0,0.55)] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:slide-in-from-top-1 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">
+                <SelectItem value="under-1500" className="min-h-10 rounded-sm px-3 text-[13px] text-[#C8C5BE] focus:bg-[#242429] focus:text-[#F2F0EC]">Under MDL 1,500</SelectItem>
+                <SelectItem value="1500-3500" className="min-h-10 rounded-sm px-3 text-[13px] text-[#C8C5BE] focus:bg-[#242429] focus:text-[#F2F0EC]">MDL 1,500 - 3,500</SelectItem>
+                <SelectItem value="3500-6500" className="min-h-10 rounded-sm px-3 text-[13px] text-[#C8C5BE] focus:bg-[#242429] focus:text-[#F2F0EC]">MDL 3,500 - 6,500</SelectItem>
+                <SelectItem value="6500-10000" className="min-h-10 rounded-sm px-3 text-[13px] text-[#C8C5BE] focus:bg-[#242429] focus:text-[#F2F0EC]">MDL 6,500 - 10,000</SelectItem>
+                <SelectItem value="10000+" className="min-h-10 rounded-sm px-3 text-[13px] text-[#C8C5BE] focus:bg-[#242429] focus:text-[#F2F0EC]">MDL 10,000+</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
           <div className="sm:col-span-2">
             <label htmlFor="contact-description" className={labelClass}>Project Description *</label>
