@@ -4,6 +4,7 @@ import { useInView } from "@/hooks/useInView";
 import { useState } from "react";
 import { toast } from "sonner";
 import { sendContactEmail } from "@/lib/email";
+import TurnstileWidget from "@/components/TurnstileWidget";
 
 export default function ContactSection() {
   const { ref, isInView } = useInView(0.05);
@@ -16,13 +17,19 @@ export default function ContactSection() {
     description: "",
   });
   const [sending, setSending] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (sending || !turnstileToken) {
+      toast.error("Please complete the spam protection check before sending.");
+      return;
+    }
     setSending(true);
 
     try {
-      const result = await sendContactEmail(formData);
+      const result = await sendContactEmail({ ...formData, turnstileToken });
 
       if (result.success) {
         toast.success(result.message);
@@ -42,6 +49,8 @@ export default function ContactSection() {
       toast.error("Something went wrong. Please try again or email directly.");
     } finally {
       setSending(false);
+      setTurnstileToken("");
+      setTurnstileResetKey((key) => key + 1);
     }
   };
 
@@ -192,11 +201,15 @@ export default function ContactSection() {
               </div>
             </div>
 
+            <div className="pt-1" aria-label="Email spam protection">
+              <TurnstileWidget onTokenChange={setTurnstileToken} resetKey={turnstileResetKey} />
+            </div>
+
             {/* Submit */}
             <div className="pt-4">
               <button
                 type="submit"
-                disabled={sending}
+                disabled={sending || !turnstileToken}
                 className="inline-flex items-center gap-3 px-10 py-4 text-sm font-medium bg-[#4F7CFF] text-white rounded-sm hover:bg-[#5a88ff] transition-all duration-300 hover:shadow-lg hover:shadow-[#4F7CFF]/10 disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {sending ? (

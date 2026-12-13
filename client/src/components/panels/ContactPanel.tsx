@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import { sendContactEmail } from "@/lib/email";
+import TurnstileWidget from "@/components/TurnstileWidget";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 interface ContactPanelProps {
@@ -25,6 +26,8 @@ export default function ContactPanel({ preselectedService, onClearService }: Con
     description: "",
   });
   const [sending, setSending] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
@@ -36,10 +39,14 @@ export default function ContactPanel({ preselectedService, onClearService }: Con
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (sending || !turnstileToken) {
+      toast.error("Please complete the spam protection check before sending.");
+      return;
+    }
     setSending(true);
 
     try {
-      const result = await sendContactEmail(formData);
+      const result = await sendContactEmail({ ...formData, turnstileToken });
       if (result.success) {
         toast.success(result.message);
         setFormData({ name: "", email: "", company: "", projectType: "", budget: "", description: "" });
@@ -51,6 +58,8 @@ export default function ContactPanel({ preselectedService, onClearService }: Con
       toast.error("Something went wrong. Please try again or email directly.");
     } finally {
       setSending(false);
+      setTurnstileToken("");
+      setTurnstileResetKey((key) => key + 1);
     }
   };
 
@@ -144,10 +153,13 @@ export default function ContactPanel({ preselectedService, onClearService }: Con
             <label htmlFor="contact-description" className={labelClass}>Project Description *</label>
             <textarea id="contact-description" name="description" value={formData.description} onChange={handleChange} rows={5} required className={`${fieldClass} min-h-36 resize-y`} placeholder="Tell me about your project, goals, and timeline..." />
           </div>
+          <div className="sm:col-span-2" aria-label="Email spam protection">
+            <TurnstileWidget onTokenChange={setTurnstileToken} resetKey={turnstileResetKey} />
+          </div>
           <div className="sm:col-span-2">
             <button
               type="submit"
-              disabled={sending}
+              disabled={sending || !turnstileToken}
               className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#4F4E4A] px-5 text-[13px] font-semibold text-[#F2F0EC] transition-colors duration-150 hover:border-[#F2F0EC] hover:bg-[#1C1C20] active:scale-[0.96] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2F0EC]"
             >
               {sending ? (

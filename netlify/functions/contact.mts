@@ -1,18 +1,16 @@
 import nodemailer from "nodemailer";
 import { renderContactEmailHtml, renderContactEmailText } from "../../shared/contact-email";
+import { MAX_CONTACT_REQUEST_BYTES, parseContactPayload, verifyTurnstileToken } from "../../shared/contact-security";
 
-type ContactPayload = {
-  name?: string;
-  email?: string;
-  company?: string;
-  projectType?: string;
-  budget?: string;
-  description?: string;
+export const config = {
+  path: "/api/contact",
+  method: "POST",
+  rateLimit: {
+    windowLimit: 5,
+    windowSize: 60,
+    aggregateBy: ["ip", "domain"],
+  },
 };
-
-function text(value: unknown) {
-  return typeof value === "string" ? value.trim() : "";
-}
 
 export default async (request: Request) => {
   if (request.method !== "POST") {
@@ -20,21 +18,51 @@ export default async (request: Request) => {
   }
 
   try {
-    const payload = (await request.json()) as ContactPayload;
-    const name = text(payload.name);
-    const email = text(payload.email);
-    const company = text(payload.company) || "Not provided";
-    const projectType = text(payload.projectType) || "Not specified";
-    const budget = text(payload.budget) || "Not specified";
-    const description = text(payload.description);
-
-    if (!name || !email || !description) {
-      return Response.json({ success: false, message: "Missing required fields" }, { status: 400 });
+    const contentLength = Number(request.headers.get("content-length") || "0");
+    if (contentLength > MAX_CONTACT_REQUEST_BYTES) {
+      return Response.json({ success: false, message: "Form submission is too large" }, { status: 413 });
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return Response.json({ success: false, message: "Please provide a valid email address" }, { status: 400 });
+    const rawBody = await request.text();
+    if (new TextEncoder().encode(rawBody).byteLength > MAX_CONTACT_REQUEST_BYTES) {
+      return Response.json({ success: false, message: "Form submission is too large" }, { status: 413 });
     }
+
+    let body: unknown;
+    try {
+      body = JSON.parse(rawBody);
+    } catch {
+      return Response.json({ success: false, message: "Invalid form submission" }, { status: 400 });
+    }
+
+    const parsed = parseContactPayload(body);
+    if (!parsed.ok) {
+      const message = parsed.reason === "missing_token"
+        ? "Please complete the spam protection check"
+        : "Please check the form fields and try again";
+      return Response.json({ success: false, message }, { status: 400 });
+    }
+
+    const turnstileSecret = process.env.TURNSTILE_SECRET_KEY || "";
+    if (!turnstileSecret) {
+      console.error("TURNSTILE_SECRET_KEY is not configured");
+      return Response.json({ success: false, message: "Email verification is not configured" }, { status: 503 });
+    }
+
+    const verification = await verifyTurnstileToken(
+      parsed.turnstileToken,
+      turnstileSecret,
+      new URL(request.url).hostname,
+    );
+    if (verification !== "valid") {
+      const status = verification === "invalid" ? 403 : 503;
+      const message = verification === "invalid"
+        ? "Spam protection verification failed. Please try again"
+        : "Email verification is temporarily unavailable. Please try again later";
+      return Response.json({ success: false, message }, { status });
+    }
+
+    const { data } = parsed;
 
     const emailUser = process.env.EMAIL_USER;
     const emailPassword = process.env.EMAIL_PASSWORD;
@@ -53,16 +81,15 @@ export default async (request: Request) => {
       },
     });
 
-    const subject = `New Project Inquiry from ${name}`;
-    const emailData = { name, email, company, projectType, budget, description };
+    const subject = `New Project Inquiry from ${data.name}`;
 
     await transporter.sendMail({
       from: emailUser,
       to: emailTo,
-      replyTo: email,
+      replyTo: data.email,
       subject,
-      text: renderContactEmailText(emailData),
-      html: renderContactEmailHtml(emailData),
+      text: renderContactEmailText(data),
+      html: renderContactEmailHtml(data),
     });
 
     return Response.json({ success: true, message: "Message sent successfully!" });
