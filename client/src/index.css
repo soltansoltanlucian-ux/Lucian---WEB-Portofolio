@@ -156,20 +156,20 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: var(--header-height, 3.625rem);
 }
 
 .portfolio-section {
-  scroll-margin-top: 5rem;
+  scroll-margin-top: var(--header-height, 3.625rem);
 }
 
 @media (max-width: 767px) {
   html {
-    scroll-padding-top: 8.5rem;
+    scroll-padding-top: var(--header-height, 8.8125rem);
   }
 
   .portfolio-section {
-    scroll-margin-top: 8.5rem;
+    scroll-margin-top: var(--header-height, 8.8125rem);
   }
 }
 
@@ -194,8 +194,23 @@ textarea:focus-visible {
   outline-offset: 3px;
 }
 
-.foliage-pass img {
-  filter: saturate(0.72) contrast(1.05);
+.foliage-form {
+  opacity: 0.24;
+  -webkit-mask-image: radial-gradient(ellipse 82% 77% at 52% 49%, #000 16%, rgb(0 0 0 / 0.82) 53%, transparent 100%);
+  mask-image: radial-gradient(ellipse 82% 77% at 52% 49%, #000 16%, rgb(0 0 0 / 0.82) 53%, transparent 100%);
+}
+
+.foliage-form img {
+  filter: saturate(0.48) brightness(0.68) contrast(0.94);
+}
+
+.foliage-form-right {
+  opacity: 0.18;
+  transform: scaleX(-1);
+}
+
+.foliage-form-lower {
+  opacity: 0.16;
 }
 
 .project-card img {
@@ -242,13 +257,6 @@ textarea:focus-visible {
 .custom-scrollbar::-webkit-scrollbar-thumb {
   border-radius: 2px;
   background: rgba(255, 255, 255, 0.14);
-}
-
-@media (max-width: 639px) {
-  .foliage-pass {
-    width: 4.5rem;
-    opacity: 0.25;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

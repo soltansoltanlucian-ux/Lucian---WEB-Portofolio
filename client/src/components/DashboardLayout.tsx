@@ -28,13 +28,13 @@ function BotanicalBackdrop() {
         </defs>
       </svg>
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
-        <div className="foliage-pass absolute -left-5 top-24 h-[55rem] w-36 opacity-50 sm:left-0 sm:w-40" style={{ clipPath: "url(#foliage-upper-left)" }}>
+        <div className="foliage-form foliage-form-left absolute -left-48 top-20 h-[52rem] w-[min(82vw,56rem)]" style={{ clipPath: "url(#foliage-upper-left)" }}>
           <img src={foliage} alt="" className="h-full w-full object-cover object-center" />
         </div>
-        <div className="foliage-pass absolute -right-7 top-[72rem] h-[52rem] w-40 opacity-40 sm:right-0 sm:w-48" style={{ clipPath: "url(#foliage-mid-right)" }}>
+        <div className="foliage-form foliage-form-right absolute -right-44 top-[72rem] h-[50rem] w-[min(76vw,52rem)]" style={{ clipPath: "url(#foliage-mid-right)" }}>
           <img src={foliage} alt="" className="h-full w-full object-cover object-center" />
         </div>
-        <div className="foliage-pass absolute -left-5 top-[132rem] h-[50rem] w-36 opacity-35 sm:left-0 sm:w-44" style={{ clipPath: "url(#foliage-lower-left)" }}>
+        <div className="foliage-form foliage-form-lower absolute -left-44 top-[132rem] h-[48rem] w-[min(78vw,54rem)]" style={{ clipPath: "url(#foliage-lower-left)" }}>
           <img src={foliage} alt="" className="h-full w-full object-cover object-center" />
         </div>
       </div>
@@ -49,30 +49,59 @@ export default function DashboardLayout() {
 
   const handleNavigate = useCallback((section: SectionId, service?: string) => {
     setActiveSection(section);
-    if (service) setSelectedService(service);
-    document.getElementById(section)?.scrollIntoView({
+    if (service !== undefined) setSelectedService(service);
+    const target = document.getElementById(section);
+    if (!target) return;
+
+    const headerHeight = document.querySelector<HTMLElement>("header")?.getBoundingClientRect().height ?? 0;
+    const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top - headerHeight - 8);
+    window.scrollTo({
+      top,
       behavior: shouldReduceMotion ? "auto" : "smooth",
-      block: "start",
     });
   }, [shouldReduceMotion]);
 
   useEffect(() => {
     const targets = Array.from(document.querySelectorAll<HTMLElement>("[data-portfolio-section]"));
-    if (!targets.length) return;
+    const header = document.querySelector<HTMLElement>("header");
+    if (!targets.length || !header) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const current = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-        const id = current?.target.getAttribute("data-portfolio-section") as SectionId | null;
-        if (id) setActiveSection(id);
-      },
-      { rootMargin: "-22% 0px -66% 0px", threshold: 0 },
-    );
+    let frame = 0;
+    const root = document.documentElement;
+    const previousHeaderHeight = root.style.getPropertyValue("--header-height");
+    const updateActiveSection = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const headerHeight = header.getBoundingClientRect().height;
+        root.style.setProperty("--header-height", `${headerHeight}px`);
+        // Keep a little room below the scroll landing offset so fractional
+        // pixel rounding at the bottom of the page still activates the target.
+        const activationLine = headerHeight + 24;
+        let current = targets[0];
+        for (const target of targets) {
+          if (target.getBoundingClientRect().top <= activationLine) current = target;
+          else break;
+        }
+        const id = current.getAttribute("data-portfolio-section") as SectionId | null;
+        if (id) setActiveSection((active) => active === id ? active : id);
+      });
+    };
 
-    targets.forEach((target) => observer.observe(target));
-    return () => observer.disconnect();
+    const resizeObserver = new ResizeObserver(updateActiveSection);
+    resizeObserver.observe(header);
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
+    updateActiveSection();
+
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+      resizeObserver.disconnect();
+      if (frame) window.cancelAnimationFrame(frame);
+      if (previousHeaderHeight) root.style.setProperty("--header-height", previousHeaderHeight);
+      else root.style.removeProperty("--header-height");
+    };
   }, []);
 
   const panels: Record<SectionId, ReactElement> = {

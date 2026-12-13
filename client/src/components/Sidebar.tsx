@@ -7,8 +7,8 @@ interface SidebarProps {
 
 const navItems: { id: SectionId; label: string }[] = [
   { id: "home", label: "Home" },
-  { id: "work", label: "Work" },
   { id: "about", label: "About" },
+  { id: "work", label: "Work" },
   { id: "services", label: "Services" },
   { id: "process", label: "Process" },
   { id: "contact", label: "Contact" },

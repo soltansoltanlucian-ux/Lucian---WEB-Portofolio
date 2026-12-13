@@ -1,5 +1,6 @@
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useState, useEffect, useCallback, useRef } from "react";
+import { createPortal } from "react-dom";
 
 interface Project {
   id: number;
@@ -12,11 +13,11 @@ interface Project {
 }
 
 const projects: Project[] = [
-  { id: 1, title: "AGESSENTIALS", category: "Premium Label & Packaging Design", year: "2025", image: "/manus-storage/project1_agsentials.png" },
+  { id: 1, title: "AGESSENTIALS", category: "Premium Label & Packaging Design", year: "2025", image: "/manus-storage/portfolio_agessentials.webp" },
   { id: 5, title: "AGESSENTIALS STORE", category: "Product Landing Page", year: "2025", image: "/manus-storage/agessentials_store_fullpage.webp", fullImage: "/manus-storage/agessentials_store_fullpage.webp", liveUrl: "https://agessentials.store/" },
-  { id: 2, title: "Legenda Real Estate", category: "Website Design", year: "2024", image: "/manus-storage/legend_thumb.png", fullImage: "/manus-storage/legend_full.png" },
-  { id: 3, title: "Poster Design Collection", category: "Advertising Posters", year: "2025", image: "/manus-storage/posters_collection.png" },
-  { id: 4, title: "ARCHIVE Fashion App", category: "UI/UX Design", year: "2026", image: "/manus-storage/archive_app_mockup.png" },
+  { id: 2, title: "Legenda Real Estate", category: "Website Design", year: "2024", image: "/manus-storage/portfolio_legenda.webp", fullImage: "/manus-storage/portfolio_legenda_full.webp" },
+  { id: 3, title: "Poster Design Collection", category: "Advertising Posters", year: "2025", image: "/manus-storage/portfolio_posters.webp" },
+  { id: 4, title: "ARCHIVE Fashion App", category: "UI/UX Design", year: "2026", image: "/manus-storage/portfolio_archive.webp" },
 ];
 
 const desktopSpans = ["md:col-span-12", "md:col-span-7", "md:col-span-5", "md:col-span-5", "md:col-span-7"];
@@ -155,14 +156,13 @@ export default function WorkPanel() {
         ))}
       </div>
 
-      <AnimatePresence initial={false}>
-        {lightboxIndex !== null && (
+      {lightboxIndex !== null && createPortal(
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.16 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0D0D0F]/[0.97] p-4 backdrop-blur-sm sm:p-8"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0D0D0F]/[0.97] p-3 backdrop-blur-sm sm:p-8"
             onClick={closeLightbox}
           >
             <div
@@ -170,7 +170,7 @@ export default function WorkPanel() {
               role="dialog"
               aria-modal="true"
               aria-labelledby="lightbox-title"
-              className="relative flex max-h-[92svh] w-full max-w-6xl flex-col items-center"
+              className="relative flex h-[calc(100svh-1.5rem)] w-full max-w-6xl flex-col items-center sm:h-[calc(100svh-4rem)]"
               onClick={(event) => event.stopPropagation()}
             >
               <button
@@ -178,7 +178,7 @@ export default function WorkPanel() {
                 type="button"
                 onClick={closeLightbox}
                 aria-label="Close project preview"
-                className="absolute -right-1 -top-12 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#141417] text-[#C8C5BE] transition-colors duration-150 hover:border-white/40 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2F0EC] sm:right-0 sm:top-0"
+                className="absolute right-2 top-2 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-[#141417]/95 text-[#F2F0EC] shadow-lg transition-colors duration-150 hover:border-white/60 hover:bg-[#242429] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2F0EC]"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
               </button>
@@ -199,10 +199,10 @@ export default function WorkPanel() {
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: shouldReduceMotion ? 0 : 0.16 }}
-                className="flex max-h-full w-full flex-col overflow-hidden rounded-md border border-[#26262A] bg-[#141417]"
+                className="flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-md border border-[#26262A] bg-[#141417]"
               >
-                <div className="custom-scrollbar min-h-0 overflow-y-auto">
-                  <img src={projects[lightboxIndex].fullImage || projects[lightboxIndex].image} alt={projects[lightboxIndex].title} className="mx-auto block h-auto max-h-[72svh] w-full object-contain" />
+                <div className="custom-scrollbar min-h-0 w-full flex-1 overflow-x-hidden overflow-y-auto">
+                  <img src={projects[lightboxIndex].fullImage || projects[lightboxIndex].image} alt={projects[lightboxIndex].title} className="mx-auto block h-auto w-full object-contain" />
                 </div>
                 <div className="flex flex-col gap-3 border-t border-[#26262A] px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
                   <div className="min-w-0">
@@ -229,9 +229,7 @@ export default function WorkPanel() {
                 ))}
               </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </motion.div>, document.body)}
     </div>
   );
 }

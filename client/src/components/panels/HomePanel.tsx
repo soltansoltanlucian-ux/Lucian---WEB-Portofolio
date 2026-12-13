@@ -6,9 +6,9 @@ interface HomePanelProps {
 }
 
 const openingImages = [
-  { src: "/manus-storage/project1_agsentials.png", alt: "AGESSENTIALS label and packaging design", shape: "aspect-[16/10]" },
-  { src: "/manus-storage/legend_thumb.png", alt: "Legenda Real Estate website design", shape: "aspect-square" },
-  { src: "/manus-storage/archive_app_mockup.png", alt: "ARCHIVE fashion app interface design", shape: "aspect-[4/5]" },
+  { src: "/manus-storage/portfolio_agessentials.webp", alt: "AGESSENTIALS label and packaging design", shape: "col-span-2 aspect-[16/8] md:col-span-1 md:aspect-[16/10]" },
+  { src: "/manus-storage/portfolio_legenda.webp", alt: "Legenda Real Estate website design", shape: "aspect-[4/3] md:aspect-square" },
+  { src: "/manus-storage/portfolio_archive.webp", alt: "ARCHIVE fashion app interface design", shape: "aspect-[4/3] md:aspect-[4/5]" },
 ];
 
 export default function HomePanel({ onNavigate }: HomePanelProps) {
@@ -21,7 +21,7 @@ export default function HomePanel({ onNavigate }: HomePanelProps) {
 
   return (
     <div className="relative">
-      <div className="mb-12 grid grid-cols-3 items-start gap-3 sm:mb-14 sm:gap-5 lg:mb-16 lg:gap-6">
+      <div className="mb-10 grid grid-cols-2 items-start gap-3 sm:mb-14 sm:gap-5 md:grid-cols-3 lg:mb-16 lg:gap-6">
         {openingImages.map((image, index) => (
           <motion.figure
             key={image.src}
@@ -30,7 +30,7 @@ export default function HomePanel({ onNavigate }: HomePanelProps) {
             transition={{ duration: shouldReduceMotion ? 0 : 0.38, delay: shouldReduceMotion ? 0 : index * 0.06, ease: [0.23, 1, 0.32, 1] }}
             className={`overflow-hidden bg-[#141417] ${image.shape}`}
           >
-            <img src={image.src} alt={image.alt} loading={index === 0 ? "eager" : "lazy"} className="h-full w-full object-cover" />
+            <img src={image.src} alt={image.alt} loading={index === 0 ? "eager" : "lazy"} className="block h-full w-full object-cover" />
           </motion.figure>
         ))}
       </div>
