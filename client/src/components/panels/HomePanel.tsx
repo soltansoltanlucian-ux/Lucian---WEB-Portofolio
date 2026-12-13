@@ -17,28 +17,33 @@ export default function HomePanel({ onNavigate }: HomePanelProps) {
   const heroRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
-    offset: ["start start", "end start"],
+    offset: ["start start", "end end"],
   });
 
   const imageScale = useTransform(
     scrollYProgress,
-    [0, 0.85, 1],
-    shouldReduceMotion ? [1, 1, 1] : [1, 1.055, 1.08],
+    [0, 0.45, 1],
+    shouldReduceMotion ? [1, 1, 1] : [1, 1.035, 1.1],
   );
   const imageOpacity = useTransform(
     scrollYProgress,
-    [0, 0.8, 1],
-    shouldReduceMotion ? [1, 1, 1] : [1, 0.94, 0.72],
+    [0, 0.56, 1],
+    shouldReduceMotion ? [1, 1, 1] : [1, 0.92, 0],
   );
-  const heroContentY = useTransform(
+  const titleY = useTransform(
     scrollYProgress,
     [0, 1],
-    shouldReduceMotion ? ["0%", "0%"] : ["0%", "15%"],
+    shouldReduceMotion ? ["0%", "0%"] : ["0%", "-8%"],
   );
-  const heroContentOpacity = useTransform(
+  const titleScale = useTransform(
     scrollYProgress,
-    [0, 0.72, 1],
-    shouldReduceMotion ? [1, 1, 1] : [1, 0.9, 0.24],
+    [0, 1],
+    shouldReduceMotion ? [1, 1] : [1, 0.96],
+  );
+  const titleOpacity = useTransform(
+    scrollYProgress,
+    [0, 0.56, 1],
+    shouldReduceMotion ? [1, 1, 1] : [1, 0.92, 0],
   );
 
   return (
@@ -46,57 +51,40 @@ export default function HomePanel({ onNavigate }: HomePanelProps) {
       <section
         ref={heroRef}
         aria-labelledby="home-title"
-        className="home-hero relative left-1/2 -ml-[50vw] w-screen overflow-hidden bg-[#101316]"
+        data-reduced-motion={shouldReduceMotion ? "true" : "false"}
+        className="home-hero-stage relative left-1/2 -ml-[50vw] w-screen bg-[#0D0D0F]"
       >
-        <motion.div
-          aria-hidden="true"
-          className="absolute inset-0 will-change-transform"
-          style={{ scale: imageScale, opacity: imageOpacity }}
-        >
-          <img
-            src="/manus-storage/hero_misty_mountains.webp"
-            alt=""
-            fetchPriority="high"
-            decoding="async"
-            className="h-full w-full object-cover object-[center_58%] sm:object-center"
-          />
-        </motion.div>
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(13,13,15,0.56)_0%,rgba(13,13,15,0.28)_58%,rgba(13,13,15,0.12)_100%)]" />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(13,13,15,0.2)_0%,rgba(13,13,15,0.05)_30%,rgba(13,13,15,0.48)_72%,#0D0D0F_100%)]" />
+        <div className="home-hero-sticky relative overflow-hidden bg-[#0D0D0F]">
+          <motion.div
+            aria-hidden="true"
+            className="absolute inset-0 will-change-transform"
+            style={{ scale: imageScale, opacity: imageOpacity }}
+          >
+            <img
+              src="/manus-storage/hero_misty_mountains.webp"
+              alt=""
+              fetchPriority="high"
+              decoding="async"
+              className="h-full w-full object-cover object-[center_58%] brightness-[0.78] saturate-[0.72] sm:object-center"
+            />
+          </motion.div>
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(13,13,15,0.22)_0%,rgba(13,13,15,0.08)_34%,rgba(13,13,15,0.38)_72%,rgba(13,13,15,0.68)_100%)]" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(13,13,15,0.1)_0%,rgba(13,13,15,0.28)_100%)]" />
 
-        <motion.div
-          className="relative z-10 mx-auto flex h-full w-full max-w-7xl items-end px-5 pb-16 pt-24 sm:px-8 sm:pb-20 lg:px-10 lg:pb-24"
-          style={{ y: heroContentY, opacity: heroContentOpacity }}
-        >
-          <div className="max-w-5xl">
-            <motion.p
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: shouldReduceMotion ? 0 : 0.55, ease: [0.23, 1, 0.32, 1] }}
-              className="mb-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/80 sm:mb-5 sm:text-xs"
-            >
-              Hello, I&apos;m Lucian
-            </motion.p>
+          <div className="relative z-10 flex h-full items-center justify-center px-5 sm:px-8 lg:px-10">
             <motion.h1
               id="home-title"
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: shouldReduceMotion ? 0 : 0.62, delay: shouldReduceMotion ? 0 : 0.08, ease: [0.23, 1, 0.32, 1] }}
-              className="max-w-[10ch] font-display text-[clamp(3rem,8.8vw,7.5rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.06em] text-[#F2F0EC] [text-wrap:balance]"
+              transition={{ duration: shouldReduceMotion ? 0 : 0.55, ease: [0.23, 1, 0.32, 1] }}
+              style={{ y: titleY, scale: titleScale, opacity: titleOpacity }}
+              className="max-w-[16ch] text-center font-display text-[clamp(2.35rem,7.2vw,6.75rem)] font-extrabold uppercase leading-[0.96] tracking-[-0.06em] text-[#F2F0EC] [text-wrap:balance]"
             >
-              Brand &amp; Digital Designer
+              HELLO I AM LUCIAN
             </motion.h1>
           </div>
-        </motion.div>
-
-        <a
-          href="https://unsplash.com/photos/misty-mountain-range-with-green-valleys-and-dark-forests-v2Cfw2xDtcU"
-          target="_blank"
-          rel="noreferrer"
-          className="absolute bottom-5 right-5 z-20 text-[10px] text-white/65 underline decoration-white/30 underline-offset-2 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:bottom-7 sm:right-8"
-        >
-          Photo by Christopher Politano / Unsplash
-        </a>
+        </div>
+        {/* Background photo by Christopher Politano, via Unsplash: https://unsplash.com/photos/misty-mountain-range-with-green-valleys-and-dark-forests-v2Cfw2xDtcU */}
       </section>
 
       <div className="mb-10 mt-8 grid grid-cols-2 items-start gap-3 sm:mb-14 sm:mt-10 sm:gap-5 md:grid-cols-3 lg:mb-16 lg:mt-12 lg:gap-6">
