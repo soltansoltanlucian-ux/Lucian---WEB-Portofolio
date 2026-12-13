@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import type { SectionId } from "../Sidebar";
 
 interface HomePanelProps {
@@ -6,120 +6,85 @@ interface HomePanelProps {
 }
 
 export default function HomePanel({ onNavigate }: HomePanelProps) {
+  const shouldReduceMotion = useReducedMotion();
+  const reveal = (delay: number) => ({
+    initial: shouldReduceMotion ? false : { opacity: 0, y: 16 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: shouldReduceMotion ? 0 : 0.55, delay: shouldReduceMotion ? 0 : delay, ease: [0.23, 1, 0.32, 1] as const },
+  });
+
   return (
-    <div className="min-h-[calc(100vh-5rem)] flex flex-col justify-center">
-      {/* Background subtle texture */}
-      <div
-        className="fixed inset-0 opacity-[0.03] pointer-events-none lg:left-[280px]"
-        style={{
-          backgroundImage: "url(/manus-storage/new_hero_bg.jpg)",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      />
+    <div className="relative w-full">
+      <motion.div {...reveal(0)} className="mb-6 flex items-center gap-3">
+        <span className="h-px w-9 bg-[#4F7CFF]" aria-hidden="true" />
+        <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#B4B2AC]">Brand &amp; Digital Designer</span>
+      </motion.div>
 
-      <div className="relative">
-        {/* Eyebrow */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
-          className="mb-6"
-        >
-          <span className="inline-flex items-center gap-3 text-xs font-medium tracking-[0.2em] uppercase text-[#4F7CFF]">
-            <span className="w-10 h-[1px] bg-[#4F7CFF]" />
-            Brand & Digital Designer
-          </span>
-        </motion.div>
+      <motion.h1
+        {...reveal(0.08)}
+        className="max-w-5xl text-[clamp(4rem,11vw,9rem)] font-semibold leading-[0.82] tracking-[-0.075em] text-[#F2F0EC] [text-wrap:balance]"
+      >
+        <span className="block">SOLTAN</span>
+        <span className="mt-2 block">LUCIAN</span>
+      </motion.h1>
 
-        {/* Main Heading */}
-        <motion.h1
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1], delay: 0.1 }}
-          className="text-[clamp(3rem,8vw,7rem)] font-bold leading-[0.9] tracking-[-0.04em] text-[#F5F5F5] mb-8"
-        >
-          <span className="block">SOLTAN LUCIAN</span>
-        </motion.h1>
+      <motion.p
+        {...reveal(0.16)}
+        className="mt-8 max-w-2xl text-[15px] leading-[1.75] text-[#AAA8A2] [text-wrap:pretty] sm:mt-10 sm:text-base lg:text-lg"
+      >
+        I design and build simple, mobile-ready product landing pages that present one product clearly and guide customers to order via Instagram or WhatsApp. I also create original product labels, packaging, and advertising posters for small brands.
+      </motion.p>
 
-        {/* Description */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1], delay: 0.2 }}
-          className="text-base lg:text-xl text-[#8A8A8A] max-w-xl leading-[1.7] mb-12"
-        >
-          I design and build simple, mobile-ready landing pages for individual products, and create original labels, packaging, and advertising posters. Each project presents the product clearly and guides customers toward the next step, such as contacting or ordering through Instagram or WhatsApp.
-        </motion.p>
+      <motion.div {...reveal(0.24)} className="mt-9 flex flex-wrap items-center gap-x-0 gap-y-4 border-y border-white/[0.12] py-5 sm:mt-11 sm:py-6">
+        <div className="min-w-[112px] pr-6 sm:min-w-[145px] sm:pr-8">
+          <span className="block text-2xl font-semibold leading-none tracking-tight text-[#F2F0EC] sm:text-3xl">3+</span>
+          <span className="mt-2 block text-[10px] uppercase tracking-[0.15em] text-[#92918C] sm:text-[11px]">Years Exp.</span>
+        </div>
+        <div className="min-w-[112px] border-l border-white/[0.12] px-6 sm:min-w-[145px] sm:px-8">
+          <span className="block text-2xl font-semibold leading-none tracking-tight text-[#F2F0EC] sm:text-3xl">15</span>
+          <span className="mt-2 block text-[10px] uppercase tracking-[0.15em] text-[#92918C] sm:text-[11px]">Projects</span>
+        </div>
+        <div className="min-w-[112px] border-l border-white/[0.12] px-6 sm:min-w-[145px] sm:px-8">
+          <span className="block text-2xl font-semibold leading-none tracking-tight text-[#F2F0EC] sm:text-3xl">7+</span>
+          <span className="mt-2 block text-[10px] uppercase tracking-[0.15em] text-[#92918C] sm:text-[11px]">Clients</span>
+        </div>
+      </motion.div>
 
-        {/* Stats Row */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1], delay: 0.3 }}
-          className="flex gap-10 mb-14"
+      <motion.div {...reveal(0.32)} className="mt-8 flex flex-wrap gap-3 sm:mt-9">
+        <button
+          type="button"
+          onClick={() => onNavigate("contact")}
+          className="action-button inline-flex min-h-12 items-center gap-3 rounded-sm bg-[#F2F0EC] px-6 text-sm font-medium text-[#111211] transition-colors duration-200 hover:bg-white active:scale-[0.96] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4F7CFF] sm:px-7"
         >
-          <div>
-            <span className="block text-3xl font-bold text-[#F5F5F5]">3+</span>
-            <span className="text-[11px] text-[#555] tracking-wide">Years Exp.</span>
-          </div>
-          <div>
-            <span className="block text-3xl font-bold text-[#F5F5F5]">15</span>
-            <span className="text-[11px] text-[#555] tracking-wide">Projects</span>
-          </div>
-          <div>
-            <span className="block text-3xl font-bold text-[#F5F5F5]">7+</span>
-            <span className="text-[11px] text-[#555] tracking-wide">Clients</span>
-          </div>
-        </motion.div>
+          Start a Project
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
+        <button
+          type="button"
+          onClick={() => onNavigate("work")}
+          className="action-button inline-flex min-h-12 items-center gap-2 rounded-sm border border-white/20 px-6 text-sm font-medium text-[#F2F0EC] transition-colors duration-200 hover:border-white/50 hover:bg-white/[0.04] active:scale-[0.96] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4F7CFF] sm:px-7"
+        >
+          View Portfolio
+        </button>
+      </motion.div>
 
-        {/* CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1], delay: 0.4 }}
-          className="flex flex-wrap gap-4"
-        >
+      <motion.div {...reveal(0.4)} className="mt-10 flex flex-wrap gap-x-7 gap-y-2 sm:mt-12">
+        {[
+          { label: "About", id: "about" as SectionId },
+          { label: "Services", id: "services" as SectionId },
+          { label: "Process", id: "process" as SectionId },
+        ].map((link) => (
           <button
-            onClick={() => onNavigate("contact")}
-            className="inline-flex items-center gap-2.5 px-8 py-4 text-sm font-medium bg-[#4F7CFF] text-white rounded-sm hover:bg-[#5a88ff] transition-all duration-300 cursor-pointer"
+            key={link.id}
+            type="button"
+            onClick={() => onNavigate(link.id)}
+            className="inline-flex min-h-11 items-center gap-2 text-xs text-[#92918C] transition-colors duration-200 hover:text-[#F2F0EC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F7CFF]"
           >
-            Start a Project
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
+            <span className="h-px w-4 bg-[#4F7CFF]/70" aria-hidden="true" />
+            {link.label}
           </button>
-          <button
-            onClick={() => onNavigate("work")}
-            className="inline-flex items-center gap-2 px-8 py-4 text-sm font-medium border border-[#232323] text-[#F5F5F5] rounded-sm hover:border-[#4F7CFF]/50 hover:text-[#4F7CFF] transition-all duration-300 cursor-pointer"
-          >
-            View Portfolio
-          </button>
-        </motion.div>
-
-        {/* Quick links */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="mt-16 flex flex-wrap gap-3"
-        >
-          {[
-            { label: "Services", id: "services" as SectionId },
-            { label: "Process", id: "process" as SectionId },
-            { label: "About", id: "about" as SectionId },
-          ].map((link) => (
-            <button
-              key={link.id}
-              onClick={() => onNavigate(link.id)}
-              className="text-xs text-[#555] hover:text-[#4F7CFF] transition-colors duration-300 flex items-center gap-1.5 cursor-pointer"
-            >
-              <span className="w-4 h-[1px] bg-[#232323]" />
-              {link.label}
-            </button>
-          ))}
-        </motion.div>
-      </div>
+        ))}
+      </motion.div>
     </div>
   );
 }

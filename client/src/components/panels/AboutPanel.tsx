@@ -1,117 +1,87 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 export default function AboutPanel() {
+  const shouldReduceMotion = useReducedMotion();
   const skills = [
     "Product Landing Pages",
     "Label & Packaging Design",
     "Advertising Posters",
   ];
 
-  const fadeUp = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.23, 1, 0.32, 1] as const } },
-  };
-
   return (
-    <div className="py-4">
-      {/* Section Header */}
+    <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
-        className="mb-12"
+        transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: [0.23, 1, 0.32, 1] }}
+        className="lg:col-span-7"
       >
-        <div className="flex items-center gap-4 mb-4">
-          <span className="text-[3rem] lg:text-[5rem] font-light text-[#1a1a1a] leading-none tracking-tighter">
-            01
-          </span>
+        <div className="mb-10">
+          <span className="mb-5 block text-[11px] font-medium uppercase tracking-[0.2em] text-[#4F7CFF]">01 / About</span>
+          <h2 className="text-4xl font-semibold tracking-[-0.055em] text-[#F2F0EC] [text-wrap:balance] sm:text-5xl lg:text-6xl">About</h2>
         </div>
-        <h2 className="text-3xl lg:text-5xl font-bold text-[#F5F5F5] tracking-[-0.02em]">
-          About
-        </h2>
+        <p className="max-w-2xl text-[15px] leading-[1.8] text-[#AAA8A2] sm:text-base lg:text-lg">
+          I’m Lucian Soltan, a designer with 3+ years of experience working in <strong className="font-medium text-[#F2F0EC]">Figma</strong>. I design and build simple, mobile-responsive product landing pages, and create original labels, packaging, and advertising posters for products and small brands.
+        </p>
+        <p className="mt-5 max-w-2xl text-[15px] leading-[1.8] text-[#AAA8A2] sm:text-base lg:text-lg">
+          My focus is clear product presentation, thoughtful visual hierarchy, and practical designs that help visitors understand the product and know what to do next. Product landing pages can guide visitors to contact or order through Instagram or WhatsApp; they are not complex online stores or custom software products.
+        </p>
+
+        <blockquote className="mt-9 max-w-2xl border-l border-[#4F7CFF] pl-5 sm:pl-6">
+          <span className="block text-[10px] font-medium uppercase tracking-[0.18em] text-[#92918C]">Design Philosophy</span>
+          <p className="mt-2 text-base font-medium leading-relaxed text-[#F2F0EC] sm:text-lg">“Good design should make a product easier to understand and the next step clear.”</p>
+        </blockquote>
+
+        <div className="mt-9">
+          <p className="mb-3 text-[10px] font-medium uppercase tracking-[0.18em] text-[#92918C]">Skills &amp; Expertise</p>
+          <div className="flex flex-wrap gap-2.5">
+            {skills.map((skill, index) => (
+              <motion.span
+                key={skill}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: shouldReduceMotion ? 0 : 0.16 + index * 0.045, duration: shouldReduceMotion ? 0 : 0.3 }}
+                className="rounded-sm border border-white/[0.14] px-3.5 py-2 text-[11px] font-medium text-[#C2C0BA] transition-colors duration-200 hover:border-white/35 hover:text-[#F2F0EC]"
+              >
+                {skill}
+              </motion.span>
+            ))}
+          </div>
+        </div>
       </motion.div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-        {/* Content */}
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          className="lg:col-span-7"
-        >
-          <p className="text-[#8A8A8A] text-base lg:text-lg leading-relaxed mb-6">
-            I’m Lucian Soltan, a designer with 3+ years of experience working in <strong className="text-[#F5F5F5]">Figma</strong>. I design and build simple, mobile-responsive product landing pages, and create original labels, packaging, and advertising posters for products and small brands.
-          </p>
-          <p className="text-[#8A8A8A] text-base lg:text-lg leading-relaxed mb-10">
-            My focus is clear product presentation, thoughtful visual hierarchy, and practical designs that help visitors understand the product and know what to do next. Product landing pages can guide visitors to contact or order through Instagram or WhatsApp; they are not complex online stores or custom software products.
-          </p>
-
-          {/* Design Philosophy */}
-          <div className="border-l-2 border-[#4F7CFF] pl-6 mb-12">
-            <p className="text-xs font-medium tracking-[0.1em] uppercase text-[#4F7CFF] mb-2">
-              Design Philosophy
-            </p>
-            <p className="text-[#F5F5F5] text-lg font-medium leading-relaxed">
-              “Good design should make a product easier to understand and the next step clear.”
-            </p>
-          </div>
-
-          {/* Skills */}
-          <div>
-            <p className="text-[11px] font-medium tracking-[0.1em] uppercase text-[#8A8A8A] mb-4">
-              Skills & Expertise
-            </p>
-            <div className="flex flex-wrap gap-2.5">
-              {skills.map((skill, i) => (
-                <motion.span
-                  key={skill}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.3 + i * 0.05, duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
-                  className="px-3.5 py-1.5 text-[11px] font-medium text-[#8A8A8A] border border-[#232323] rounded-sm hover:border-[#4F7CFF] hover:text-[#4F7CFF] transition-colors duration-300"
-                >
-                  {skill}
-                </motion.span>
-              ))}
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Photo */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1], delay: 0.2 }}
-          className="lg:col-span-5 flex h-full"
-        >
-          <div className="relative h-full min-h-[420px] w-full overflow-hidden rounded-sm border border-[#242424] bg-[#F8E94E]">
-            <div className="absolute inset-0 overflow-hidden">
-              <img
-                src="/manus-storage/about_travel.webp"
-                alt="Yellow travel-ticket editorial artwork"
-                className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.02]"
-              />
-            </div>
-            {/* Stats overlay */}
-            <div className="absolute inset-x-4 bottom-4 rounded-sm border border-[#3A3A3A] bg-[#080808]/95 p-4 shadow-2xl backdrop-blur-sm lg:inset-x-5 lg:bottom-5 lg:p-5">
-              <div className="grid grid-cols-3 gap-3 text-center">
-                <div>
-                  <span className="block text-2xl font-bold leading-none text-[#F5F5F5] lg:text-3xl">3+</span>
-                  <span className="mt-2 block text-[9px] font-medium uppercase tracking-[0.12em] text-[#A0A0A0] lg:text-[10px]">Years Exp.</span>
-                </div>
-                <div className="border-x border-[#2A2A2A]">
-                  <span className="block text-2xl font-bold leading-none text-[#F5F5F5] lg:text-3xl">15</span>
-                  <span className="mt-2 block text-[9px] font-medium uppercase tracking-[0.12em] text-[#A0A0A0] lg:text-[10px]">Projects</span>
-                </div>
-                <div>
-                  <span className="block text-2xl font-bold leading-none text-[#F5F5F5] lg:text-3xl">7+</span>
-                  <span className="mt-2 block text-[9px] font-medium uppercase tracking-[0.12em] text-[#A0A0A0] lg:text-[10px]">Clients</span>
-                </div>
+      <motion.figure
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.5, delay: shouldReduceMotion ? 0 : 0.08, ease: [0.23, 1, 0.32, 1] }}
+        className="group relative min-h-[390px] overflow-hidden rounded-sm border border-white/[0.1] bg-[#101311] lg:col-span-5 lg:min-h-[560px]"
+      >
+        <img
+          src="/manus-storage/fern-leaves.webp"
+          alt="Close-up of dark green fern leaves, used here as a botanical visual accent."
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.025]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#08090a]/95 via-[#08090a]/12 to-[#08090a]/5" />
+        <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
+          <div className="rounded-sm border border-white/[0.12] bg-[#08090a]/80 px-4 py-5 backdrop-blur-md sm:px-5">
+            <div className="grid grid-cols-3 text-center">
+              <div>
+                <span className="block text-2xl font-semibold leading-none text-[#F2F0EC] sm:text-3xl">3+</span>
+                <span className="mt-2 block text-[9px] font-medium uppercase tracking-[0.12em] text-[#AAA8A2] sm:text-[10px]">Years Exp.</span>
+              </div>
+              <div className="border-x border-white/[0.13]">
+                <span className="block text-2xl font-semibold leading-none text-[#F2F0EC] sm:text-3xl">15</span>
+                <span className="mt-2 block text-[9px] font-medium uppercase tracking-[0.12em] text-[#AAA8A2] sm:text-[10px]">Projects</span>
+              </div>
+              <div>
+                <span className="block text-2xl font-semibold leading-none text-[#F2F0EC] sm:text-3xl">7+</span>
+                <span className="mt-2 block text-[9px] font-medium uppercase tracking-[0.12em] text-[#AAA8A2] sm:text-[10px]">Clients</span>
               </div>
             </div>
           </div>
-        </motion.div>
-      </div>
+        </figcaption>
+      </motion.figure>
     </div>
   );
 }

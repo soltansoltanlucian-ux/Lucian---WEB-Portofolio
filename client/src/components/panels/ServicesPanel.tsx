@@ -1,5 +1,4 @@
-import { motion } from "framer-motion";
-import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import type { SectionId } from "../Sidebar";
 
 interface Service {
@@ -17,8 +16,7 @@ const services: Service[] = [
   {
     id: 1,
     title: "Product Landing Page",
-    description:
-      "Design and build of a simple, mobile-responsive website that presents one product clearly and guides visitors to contact or order through Instagram or WhatsApp.",
+    description: "Design and build of a simple, mobile-responsive website that presents one product clearly and guides visitors to contact or order through Instagram or WhatsApp.",
     price: "MDL 6,500+",
     delivery: "7–10 days",
     scope: [
@@ -34,12 +32,8 @@ const services: Service[] = [
   {
     id: 2,
     title: "Label & Packaging Design",
-    description:
-      "Original visual design for a product label or packaging, developed to present the product clearly and consistently.",
-    priceDetails: [
-      "Label only: MDL 1,500+",
-      "Label + packaging: MDL 3,500+",
-    ],
+    description: "Original visual design for a product label or packaging, developed to present the product clearly and consistently.",
+    priceDetails: ["Label only: MDL 1,500+", "Label + packaging: MDL 3,500+"],
     delivery: "7–12 days",
     scope: [
       "One product or SKU",
@@ -55,12 +49,8 @@ const services: Service[] = [
   {
     id: 3,
     title: "Advertising Posters",
-    description:
-      "Original poster designs for products, offers, launches, and local promotions, created in Figma.",
-    priceDetails: [
-      "1 poster: MDL 500+",
-      "Set of 3: MDL 1,200+",
-    ],
+    description: "Original poster designs for products, offers, launches, and local promotions, created in Figma.",
+    priceDetails: ["1 poster: MDL 500+", "Set of 3: MDL 1,200+"],
     delivery: "1 poster: 2–3 days · 3 posters: 4–6 days",
     scope: [
       "One round of minor revisions",
@@ -71,21 +61,8 @@ const services: Service[] = [
     ],
     available: true,
   },
-  {
-    id: 4,
-    title: "UI/UX Design",
-    description:
-      "Interface and user-flow design for apps and digital products, including clickable Figma prototypes.",
-    scope: [],
-    available: false,
-  },
-  {
-    id: 5,
-    title: "Social Media Design",
-    description: "Visual templates and design systems for consistent social media content.",
-    scope: [],
-    available: false,
-  },
+  { id: 4, title: "UI/UX Design", description: "Interface and user-flow design for apps and digital products, including clickable Figma prototypes.", scope: [], available: false },
+  { id: 5, title: "Social Media Design", description: "Visual templates and design systems for consistent social media content.", scope: [], available: false },
 ];
 
 interface ServicesPanelProps {
@@ -93,125 +70,79 @@ interface ServicesPanelProps {
 }
 
 export default function ServicesPanel({ onNavigate }: ServicesPanelProps) {
-  const [hoveredId, setHoveredId] = useState<number | null>(null);
+  const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className="py-4">
+    <div>
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
-        className="mb-12"
+        transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: [0.23, 1, 0.32, 1] }}
+        className="mb-10 sm:mb-12"
       >
-        <span className="text-[3rem] lg:text-[5rem] font-light text-[#1a1a1a] leading-none tracking-tighter">
-          03
-        </span>
-        <h2 className="text-3xl lg:text-5xl font-bold text-[#F5F5F5] tracking-[-0.02em] mt-4">
-          Services
-        </h2>
-        <p className="text-[#8A8A8A] text-lg mt-4 max-w-xl">
+        <span className="mb-5 block text-[11px] font-medium uppercase tracking-[0.2em] text-[#4F7CFF]">03 / What I do</span>
+        <h2 className="text-4xl font-semibold tracking-[-0.055em] text-[#F2F0EC] [text-wrap:balance] sm:text-5xl lg:text-6xl">Services</h2>
+        <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#AAA8A2] sm:text-base">
           Focused design services for products, packaging, websites, and promotional visuals.
         </p>
       </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 bg-transparent border-l border-t border-[#232323]">
-        {services.map((service, i) => (
-          <motion.div
+      <div className="grid grid-cols-1 border-l border-t border-white/[0.13] sm:grid-cols-2 xl:grid-cols-3">
+        {services.map((service, index) => (
+          <motion.article
             key={service.id}
-            initial={{ opacity: 0, y: 20 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.04, duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
-            onMouseEnter={() => setHoveredId(service.id)}
-            onMouseLeave={() => setHoveredId(null)}
-            className={`relative bg-[#080808] border-r border-b border-[#232323] p-6 lg:p-8 group transition-all duration-500 ${
-              !service.available ? "opacity-75" : ""
-            }`}
-            style={{
-              backgroundColor: hoveredId === service.id ? "#0c0c0c" : "#080808",
-            }}
+            transition={{ delay: shouldReduceMotion ? 0 : index * 0.045, duration: shouldReduceMotion ? 0 : 0.35, ease: [0.23, 1, 0.32, 1] }}
+            className={`group relative flex flex-col border-b border-r border-white/[0.13] bg-[#0a0b0c]/90 p-5 transition-colors duration-200 sm:p-6 lg:p-7 ${service.available ? "hover:bg-[#101112]" : ""}`}
           >
-            <div
-              className="absolute top-0 left-0 h-[2px] bg-[#4F7CFF] transition-all duration-500"
-              style={{ width: hoveredId === service.id && service.available ? "100%" : "0%" }}
-            />
-
-            <div className="flex items-start justify-between gap-4">
-              <span className="text-[11px] font-medium text-[#232323] group-hover:text-[#4F7CFF] transition-colors duration-500 tracking-[0.1em]">
-                {String(service.id).padStart(2, "0")}
-              </span>
+            <div className="mb-6 flex items-start justify-between gap-3">
+              <span className="text-[10px] font-medium tracking-[0.17em] text-[#A8B9FF]">{String(service.id).padStart(2, "0")}</span>
               {!service.available && (
-                <span className="shrink-0 rounded-full border border-[#3A3A3A] px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.12em] text-[#777]">
-                  Currently unavailable
-                </span>
+                <span className="rounded-full border border-white/[0.15] px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.12em] text-[#AAA8A2]">Currently unavailable</span>
               )}
             </div>
 
-            <h3 className="text-lg font-semibold text-[#F5F5F5] mt-3 mb-3 group-hover:text-[#4F7CFF] transition-colors duration-500">
-              {service.title}
-            </h3>
-
-            <p className="text-[13px] text-[#8A8A8A] leading-relaxed mb-5">
-              {service.description}
-            </p>
+            <h3 className="text-lg font-medium leading-snug tracking-[-0.02em] text-[#F2F0EC] sm:text-xl">{service.title}</h3>
+            <p className="mt-3 text-[13px] leading-[1.7] text-[#AAA8A2]">{service.description}</p>
 
             {service.available ? (
               <>
-                <div className="grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-4 mb-5">
+                <div className="mt-6 grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-3 border-y border-white/[0.12] py-4">
                   <div className="min-w-0">
-                    <span className="text-[10px] text-[#555] uppercase tracking-[0.08em]">Price</span>
-                    {service.price && (
-                      <p className="text-[13px] font-semibold text-[#F5F5F5] leading-snug">{service.price}</p>
-                    )}
-                    <div className="space-y-1">
-                      {service.priceDetails?.map((price) => (
-                      <p key={price} className="text-[13px] font-semibold text-[#F5F5F5] leading-snug">
-                        {price}
-                      </p>
-                    ))}
-                    </div>
+                    <span className="block text-[9px] font-medium uppercase tracking-[0.16em] text-[#92918C]">Price</span>
+                    {service.price && <p className="mt-1 text-[13px] font-medium leading-snug text-[#F2F0EC]">{service.price}</p>}
+                    {service.priceDetails?.map((price) => <p key={price} className="mt-1 text-[12px] font-medium leading-snug text-[#F2F0EC]">{price}</p>)}
                   </div>
-                  <div className="min-w-0 border-l border-[#232323] pl-4">
-                    <span className="text-[10px] text-[#555] uppercase tracking-[0.08em]">Delivery</span>
-                    <p className="text-[13px] font-semibold text-[#F5F5F5] leading-snug">
-                      {service.delivery}
-                    </p>
+                  <div className="min-w-0 border-l border-white/[0.12] pl-3">
+                    <span className="block text-[9px] font-medium uppercase tracking-[0.16em] text-[#92918C]">Delivery</span>
+                    <p className="mt-1 text-[12px] font-medium leading-snug text-[#F2F0EC]">{service.delivery}</p>
                   </div>
                 </div>
 
-                <details className="mb-5 group/details">
-                  <summary className="cursor-pointer list-none text-[11px] font-medium text-[#8A8A8A] transition-colors duration-300 hover:text-[#4F7CFF] [&::-webkit-details-marker]:hidden">
-                    <span className="inline-flex items-center gap-2">
-                      Scope details
-                      <svg width="10" height="10" viewBox="0 0 10 10" fill="none" className="transition-transform duration-300 group-open/details:rotate-180">
-                        <path d="m2 3.5 3 3 3-3" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </span>
+                <details className="group/details mt-4">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-[11px] font-medium text-[#C4C2BC] transition-colors duration-200 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F7CFF] [&::-webkit-details-marker]:hidden">
+                    Scope details
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" className="transition-transform duration-200 group-open/details:rotate-180" aria-hidden="true"><path d="m2 4.5 4 4 4-4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
                   </summary>
-                  <ul className="mt-3 space-y-2 border-l border-[#232323] pl-4 text-[11px] leading-relaxed text-[#777]">
-                    {service.scope.map((detail) => (
-                      <li key={detail} className="relative before:absolute before:-left-[9px] before:top-[0.55em] before:h-1 before:w-1 before:rounded-full before:bg-[#4F7CFF]">
-                        {detail}
-                      </li>
-                    ))}
+                  <ul className="space-y-2 border-l border-white/[0.15] pb-1 pl-4 text-[11px] leading-[1.65] text-[#AAA8A2]">
+                    {service.scope.map((detail) => <li key={detail} className="relative before:absolute before:-left-[9px] before:top-[0.65em] before:h-1 before:w-1 before:rounded-full before:bg-[#A8B9FF]">{detail}</li>)}
                   </ul>
                 </details>
 
                 <button
+                  type="button"
                   onClick={() => onNavigate("contact", service.title)}
-                  className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#8A8A8A] group-hover:text-[#4F7CFF] transition-colors duration-300 bg-transparent border-none cursor-pointer p-0"
+                  className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 pt-5 text-xs font-medium text-[#C4C2BC] transition-colors duration-200 hover:text-[#A8B9FF] active:scale-[0.96] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F7CFF]"
                 >
                   Get a Quote
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" className="group-hover:translate-x-0.5 transition-transform">
-                    <path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="transition-transform duration-200 group-hover:translate-x-1"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 </button>
               </>
             ) : (
-              <div className="mt-6 border-t border-[#232323] pt-4 text-[11px] leading-relaxed text-[#555]">
-                This service is not currently accepting new projects.
-              </div>
+              <p className="mt-auto border-t border-white/[0.12] pt-4 text-[11px] leading-relaxed text-[#92918C]">This service is not currently accepting new projects.</p>
             )}
-          </motion.div>
+          </motion.article>
         ))}
       </div>
     </div>

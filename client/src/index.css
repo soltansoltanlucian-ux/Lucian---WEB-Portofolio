@@ -37,7 +37,6 @@
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
   --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
   --font-sans: 'Space Grotesk', system-ui, sans-serif;
@@ -77,7 +76,6 @@
   --sidebar-primary: oklch(0.59 0.17 262);
   --sidebar-primary-foreground: oklch(0.98 0 0);
   --sidebar-accent: oklch(0.15 0 0);
-  --sidebar-accent-foreground: oklch(0.96 0 0);
   --sidebar-border: oklch(0.17 0 0);
   --sidebar-ring: oklch(0.59 0.17 262);
 }
@@ -119,6 +117,26 @@
     min-width: 0;
   }
 
+  .skip-link {
+    position: fixed;
+    left: 1rem;
+    top: 1rem;
+    z-index: 1000;
+    transform: translateY(-160%);
+    border-radius: 0.25rem;
+    background: #f2f0ec;
+    padding: 0.75rem 1rem;
+    color: #111211;
+    font-size: 0.875rem;
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+    outline: 2px solid #4f7cff;
+    outline-offset: 3px;
+  }
+
   @media (min-width: 640px) {
     .container {
       padding-left: 1.5rem;
@@ -135,43 +153,117 @@
   }
 }
 
-/* Smooth scrolling */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 0;
 }
 
-/* Custom scrollbar */
+@media (max-width: 359px) {
+  html {
+    scroll-padding-top: 11rem;
+  }
+}
+
+@media (min-width: 360px) and (max-width: 1279px) {
+  html {
+    scroll-padding-top: 8rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  html {
+    scroll-padding-top: 5rem;
+  }
+}
+
+body {
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
+button,
+a,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #4f7cff;
+  outline-offset: 3px;
+}
+
+.botanical-ribbon {
+  filter: saturate(0.68) contrast(1.04);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 88%, transparent 100%);
+}
+
+.botanical-ribbon-right {
+  transform: scaleX(-1);
+}
+
+.project-card img {
+  outline: 1px solid rgba(255, 255, 255, 0.1);
+  outline-offset: -1px;
+}
+
 ::-webkit-scrollbar {
   width: 6px;
 }
+
 ::-webkit-scrollbar-track {
-  background: #080808;
-}
-::-webkit-scrollbar-thumb {
-  background: #232323;
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #333;
+  background: #08090a;
 }
 
-/* Selection color */
+::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: #343532;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4d4e49;
+}
+
 ::selection {
   background: rgba(79, 124, 255, 0.3);
-  color: #F5F5F5;
+  color: #f2f0ec;
 }
 
-/* Lightbox specific scrollbar */
 .custom-scrollbar::-webkit-scrollbar {
   width: 4px;
 }
+
 .custom-scrollbar::-webkit-scrollbar-track {
   background: rgba(255, 255, 255, 0.02);
 }
+
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
   border-radius: 2px;
+  background: rgba(255, 255, 255, 0.14);
 }
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
+
+@media (max-width: 639px) {
+  .botanical-ribbon {
+    width: 4.5rem;
+    opacity: 0.22;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
