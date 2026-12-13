@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { renderContactEmailHtml, renderContactEmailText } from "../../shared/contact-email";
 
 type ContactPayload = {
   name?: string;
@@ -8,15 +9,6 @@ type ContactPayload = {
   budget?: string;
   description?: string;
 };
-
-function escapeHtml(value: string) {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/\"/g, "&quot;")
-    .replace(/'/g, "&#039;");
-}
 
 function text(value: unknown) {
   return typeof value === "string" ? value.trim() : "";
@@ -62,26 +54,15 @@ export default async (request: Request) => {
     });
 
     const subject = `New Project Inquiry from ${name}`;
-    const plainText = `New Project Inquiry\n\nName: ${name}\nEmail: ${email}\nCompany: ${company}\nProject Type: ${projectType}\nBudget: ${budget}\n\nDescription:\n${description}\n\n---\nThis email was sent from your portfolio contact form.`;
+    const emailData = { name, email, company, projectType, budget, description };
 
     await transporter.sendMail({
       from: emailUser,
       to: emailTo,
       replyTo: email,
       subject,
-      text: plainText,
-      html: `
-        <h2>New Project Inquiry</h2>
-        <p><strong>Name:</strong> ${escapeHtml(name)}</p>
-        <p><strong>Email:</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>
-        <p><strong>Company:</strong> ${escapeHtml(company)}</p>
-        <p><strong>Project Type:</strong> ${escapeHtml(projectType)}</p>
-        <p><strong>Budget:</strong> ${escapeHtml(budget)}</p>
-        <h3>Description</h3>
-        <p>${escapeHtml(description).replace(/\n/g, "<br>")}</p>
-        <hr>
-        <p><em>This email was sent from your portfolio contact form.</em></p>
-      `,
+      text: renderContactEmailText(emailData),
+      html: renderContactEmailHtml(emailData),
     });
 
     return Response.json({ success: true, message: "Message sent successfully!" });

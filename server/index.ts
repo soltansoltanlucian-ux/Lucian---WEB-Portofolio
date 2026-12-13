@@ -4,6 +4,7 @@ import { createServer } from "http";
 import path from "path";
 import { fileURLToPath } from "url";
 import nodemailer from "nodemailer";
+import { renderContactEmailHtml, renderContactEmailText, type ContactEmailData } from "../shared/contact-email";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -36,7 +37,14 @@ async function startServer() {
   // Contact form endpoint
   app.post("/api/contact", async (req, res) => {
     try {
-      const { name, email, company, projectType, budget, description } = req.body;
+      const body = req.body ?? {};
+      const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
+      const name = text(body.name);
+      const email = text(body.email);
+      const company = text(body.company);
+      const projectType = text(body.projectType);
+      const budget = text(body.budget);
+      const description = text(body.description);
 
       // Validation
       if (!name || !email || !description) {
@@ -53,22 +61,7 @@ async function startServer() {
         });
       }
 
-      // Format email content
-      const emailContent = `
-New Project Inquiry
-
-Name: ${name}
-Email: ${email}
-Company: ${company || "Not provided"}
-Project Type: ${projectType || "Not specified"}
-Budget: ${budget || "Not specified"}
-
-Description:
-${description}
-
----
-This email was sent from your portfolio contact form.
-      `.trim();
+      const emailData: ContactEmailData = { name, email, company, projectType, budget, description };
 
       // Send email
       await transporter.sendMail({
@@ -76,19 +69,8 @@ This email was sent from your portfolio contact form.
         to: emailTo,
         replyTo: email,
         subject: `New Project Inquiry from ${name}`,
-        text: emailContent,
-        html: `
-          <h2>New Project Inquiry</h2>
-          <p><strong>Name:</strong> ${name}</p>
-          <p><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
-          <p><strong>Company:</strong> ${company || "Not provided"}</p>
-          <p><strong>Project Type:</strong> ${projectType || "Not specified"}</p>
-          <p><strong>Budget:</strong> ${budget || "Not specified"}</p>
-          <h3>Description:</h3>
-          <p>${description.replace(/\n/g, "<br>")}</p>
-          <hr>
-          <p><em>This email was sent from your portfolio contact form.</em></p>
-        `,
+        text: renderContactEmailText(emailData),
+        html: renderContactEmailHtml(emailData),
       });
 
       res.json({
