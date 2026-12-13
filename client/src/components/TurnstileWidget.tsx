@@ -7,7 +7,7 @@ interface TurnstileOptions {
   size: "flexible";
   appearance: "interaction-only";
   callback: (token: string) => void;
-  "error-callback": () => void;
+  "error-callback": (errorCode: string | number) => void;
   "expired-callback": () => void;
 }
 
@@ -27,8 +27,8 @@ declare global {
 let turnstileScriptPromise: Promise<TurnstileApi> | null = null;
 
 function loadTurnstile(): Promise<TurnstileApi> {
-  if (window.turnstile) return Promise.resolve(window.turnstile);
   if (turnstileScriptPromise) return turnstileScriptPromise;
+  if (window.turnstile) return Promise.resolve(window.turnstile);
 
   turnstileScriptPromise = new Promise<TurnstileApi>((resolve, reject) => {
     const existingScript = document.querySelector<HTMLScriptElement>("script[data-turnstile-api]");
@@ -103,7 +103,8 @@ export default function TurnstileWidget({ onTokenChange, resetKey }: TurnstileWi
               onTokenChangeRef.current(token);
               setStatus("verified");
             },
-            "error-callback": () => {
+            "error-callback": (errorCode) => {
+              console.warn("[Turnstile] Widget error code:", errorCode);
               onTokenChangeRef.current("");
               setStatus("error");
             },
