@@ -12,7 +12,6 @@ interface TurnstileOptions {
 }
 
 interface TurnstileApi {
-  ready: (callback: () => void) => void;
   render: (container: HTMLElement, options: TurnstileOptions) => string;
   remove: (widgetId: string) => void;
   reset: (widgetId: string) => void;
@@ -90,30 +89,28 @@ export default function TurnstileWidget({ onTokenChange, resetKey }: TurnstileWi
     loadTurnstile()
       .then((turnstile) => {
         api = turnstile;
-        turnstile.ready(() => {
-          if (cancelled || !containerRef.current) return;
+        if (cancelled || !containerRef.current) return;
 
-          widgetId = turnstile.render(containerRef.current, {
-            sitekey: siteKey,
-            action: "contact_form",
-            theme: "dark",
-            size: "flexible",
-            appearance: "interaction-only",
-            callback: (token) => {
-              onTokenChangeRef.current(token);
-              setStatus("verified");
-            },
-            "error-callback": (errorCode) => {
-              console.warn("[Turnstile] Widget error code:", errorCode);
-              onTokenChangeRef.current("");
-              setStatus("error");
-            },
-            "expired-callback": () => {
-              onTokenChangeRef.current("");
-              setStatus("loading");
-              if (widgetId) turnstile.reset(widgetId);
-            },
-          });
+        widgetId = turnstile.render(containerRef.current, {
+          sitekey: siteKey,
+          action: "contact_form",
+          theme: "dark",
+          size: "flexible",
+          appearance: "interaction-only",
+          callback: (token) => {
+            onTokenChangeRef.current(token);
+            setStatus("verified");
+          },
+          "error-callback": (errorCode) => {
+            console.warn("[Turnstile] Widget error code:", errorCode);
+            onTokenChangeRef.current("");
+            setStatus("error");
+          },
+          "expired-callback": () => {
+            onTokenChangeRef.current("");
+            setStatus("loading");
+            if (widgetId) turnstile.reset(widgetId);
+          },
         });
       })
       .catch(() => {
