@@ -194,23 +194,13 @@ textarea:focus-visible {
   outline-offset: 3px;
 }
 
-.foliage-form {
-  opacity: 0.24;
-  -webkit-mask-image: radial-gradient(ellipse 82% 77% at 52% 49%, #000 16%, rgb(0 0 0 / 0.82) 53%, transparent 100%);
-  mask-image: radial-gradient(ellipse 82% 77% at 52% 49%, #000 16%, rgb(0 0 0 / 0.82) 53%, transparent 100%);
+.home-section {
+  padding-block: 0;
 }
 
-.foliage-form img {
-  filter: saturate(0.48) brightness(0.68) contrast(0.94);
-}
-
-.foliage-form-right {
-  opacity: 0.18;
-  transform: scaleX(-1);
-}
-
-.foliage-form-lower {
-  opacity: 0.16;
+.home-hero {
+  min-height: clamp(34rem, 76svh, 52rem);
+  isolation: isolate;
 }
 
 .project-card img {
