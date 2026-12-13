@@ -23,27 +23,42 @@ export default function HomePanel({ onNavigate }: HomePanelProps) {
   const imageScale = useTransform(
     scrollYProgress,
     [0, 0.45, 1],
-    shouldReduceMotion ? [1, 1, 1] : [1, 1.035, 1.1],
+    shouldReduceMotion ? [1, 1, 1] : [1, 1.055, 1.14],
+  );
+  const imageY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    shouldReduceMotion ? ["0%", "0%"] : ["0%", "-4%"],
   );
   const imageOpacity = useTransform(
     scrollYProgress,
-    [0, 0.56, 1],
+    [0, 0.62, 1],
     shouldReduceMotion ? [1, 1, 1] : [1, 0.92, 0],
   );
-  const titleY = useTransform(
+  const veilOpacity = useTransform(
     scrollYProgress,
-    [0, 1],
-    shouldReduceMotion ? ["0%", "0%"] : ["0%", "-8%"],
+    [0, 0.35, 0.82, 1],
+    shouldReduceMotion ? [0, 0, 0, 0] : [0, 0.08, 0.76, 1],
+  );
+  const helloY = useTransform(
+    scrollYProgress,
+    [0, 0.5, 0.82],
+    shouldReduceMotion ? [0, 0, 0] : [0, -10, -20],
+  );
+  const nameY = useTransform(
+    scrollYProgress,
+    [0, 0.5, 0.82],
+    shouldReduceMotion ? [0, 0, 0] : [0, 8, 16],
+  );
+  const titleOpacity = useTransform(
+    scrollYProgress,
+    [0, 0.62, 1],
+    shouldReduceMotion ? [1, 1, 1] : [1, 0.92, 0],
   );
   const titleScale = useTransform(
     scrollYProgress,
     [0, 1],
     shouldReduceMotion ? [1, 1] : [1, 0.96],
-  );
-  const titleOpacity = useTransform(
-    scrollYProgress,
-    [0, 0.56, 1],
-    shouldReduceMotion ? [1, 1, 1] : [1, 0.92, 0],
   );
 
   return (
@@ -58,7 +73,7 @@ export default function HomePanel({ onNavigate }: HomePanelProps) {
           <motion.div
             aria-hidden="true"
             className="absolute inset-0 will-change-transform"
-            style={{ scale: imageScale, opacity: imageOpacity }}
+            style={{ scale: imageScale, y: imageY, opacity: imageOpacity }}
           >
             <img
               src="/manus-storage/hero_misty_mountains.webp"
@@ -70,6 +85,7 @@ export default function HomePanel({ onNavigate }: HomePanelProps) {
           </motion.div>
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(13,13,15,0.22)_0%,rgba(13,13,15,0.08)_34%,rgba(13,13,15,0.38)_72%,rgba(13,13,15,0.68)_100%)]" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(13,13,15,0.1)_0%,rgba(13,13,15,0.28)_100%)]" />
+          <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#0D0D0F]" style={{ opacity: veilOpacity }} />
 
           <div className="relative z-10 flex h-full items-center justify-center px-5 sm:px-8 lg:px-10">
             <motion.h1
@@ -77,17 +93,28 @@ export default function HomePanel({ onNavigate }: HomePanelProps) {
               initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: shouldReduceMotion ? 0 : 0.55, ease: [0.23, 1, 0.32, 1] }}
-              style={{ y: titleY, scale: titleScale, opacity: titleOpacity }}
-              className="max-w-[16ch] text-center font-display text-[clamp(2.35rem,7.2vw,6.75rem)] font-extrabold uppercase leading-[0.96] tracking-[-0.06em] text-[#F2F0EC] [text-wrap:balance]"
+              style={{ scale: titleScale, opacity: titleOpacity }}
+              className="flex max-w-[16ch] flex-col items-center gap-[0.62em] text-center font-display text-[clamp(2.35rem,7.2vw,6.75rem)] font-extrabold uppercase leading-[0.98] tracking-[-0.045em] text-[#F2F0EC] [text-wrap:balance]"
             >
-              HELLO I AM LUCIAN
+              <motion.span className="block" style={{ y: helloY }}>HELLO</motion.span>
+              <motion.span className="block" style={{ y: nameY }}>I AM LUCIAN</motion.span>
             </motion.h1>
           </div>
         </div>
         {/* Background photo by Christopher Politano, via Unsplash: https://unsplash.com/photos/misty-mountain-range-with-green-valleys-and-dark-forests-v2Cfw2xDtcU */}
       </section>
 
-      <div className="mb-10 mt-8 grid grid-cols-2 items-start gap-3 sm:mb-14 sm:mt-10 sm:gap-5 md:grid-cols-3 lg:mb-16 lg:mt-12 lg:gap-6">
+      <motion.h2
+        initial={shouldReduceMotion ? false : { opacity: 0, x: -16 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.38, ease: [0.23, 1, 0.32, 1] }}
+        className="mb-5 mt-6 font-display text-[clamp(1.5rem,3vw,2.35rem)] font-bold tracking-[-0.045em] text-[#F2F0EC] sm:mb-7 sm:mt-8"
+      >
+        Brand &amp; Digital Designer
+      </motion.h2>
+
+      <div className="mb-10 mt-4 grid grid-cols-2 items-start gap-3 sm:mb-14 sm:mt-5 sm:gap-5 md:grid-cols-3 lg:mb-16 lg:mt-6 lg:gap-6">
         {openingImages.map((image, index) => (
           <motion.figure
             key={image.src}
@@ -108,7 +135,7 @@ export default function HomePanel({ onNavigate }: HomePanelProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: shouldReduceMotion ? 0 : 0.44, ease: [0.23, 1, 0.32, 1] }}
-          className="max-w-2xl text-[14px] leading-[1.75] text-[#C8C5BE] [text-wrap:pretty] md:col-span-7 sm:text-base"
+          className="max-w-2xl text-[14px] leading-[1.9] text-[#C8C5BE] [text-wrap:pretty] md:col-span-7 sm:text-base"
         >
           I design and build simple, mobile-ready product landing pages that present one product clearly and guide customers to order via Instagram or WhatsApp. I also create original product labels, packaging, and advertising posters for small brands.
         </motion.p>
