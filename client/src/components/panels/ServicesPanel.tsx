@@ -75,74 +75,69 @@ export default function ServicesPanel({ onNavigate }: ServicesPanelProps) {
   return (
     <div>
       <motion.div
-        initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: [0.23, 1, 0.32, 1] }}
-        className="mb-10 sm:mb-12"
+        transition={{ duration: shouldReduceMotion ? 0 : 0.38, ease: [0.23, 1, 0.32, 1] }}
+        className="mb-8 grid grid-cols-1 items-end gap-4 md:mb-10 md:grid-cols-12 md:gap-10"
       >
-        <span className="mb-5 block text-[11px] font-medium uppercase tracking-[0.2em] text-[#4F7CFF]">03 / What I do</span>
-        <h2 className="text-4xl font-semibold tracking-[-0.055em] text-[#F2F0EC] [text-wrap:balance] sm:text-5xl lg:text-6xl">Services</h2>
-        <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#AAA8A2] sm:text-base">
+        <h2 className="font-display text-[clamp(2rem,4vw,3.5rem)] font-bold uppercase leading-none tracking-[-0.055em] text-[#F2F0EC] md:col-span-5 [text-wrap:balance]">Services</h2>
+        <p className="max-w-prose text-sm leading-[1.7] text-[#9B9994] md:col-span-7 sm:text-[15px]">
           Focused design services for products, packaging, websites, and promotional visuals.
         </p>
       </motion.div>
 
-      <div className="grid grid-cols-1 border-l border-t border-white/[0.13] sm:grid-cols-2 xl:grid-cols-3">
-        {services.map((service, index) => (
+      <div className="divide-y divide-[#26262A] border-y border-[#26262A]">
+        {services.filter((service) => service.available).map((service, index) => (
           <motion.article
             key={service.id}
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: shouldReduceMotion ? 0 : index * 0.045, duration: shouldReduceMotion ? 0 : 0.35, ease: [0.23, 1, 0.32, 1] }}
-            className={`group relative flex flex-col border-b border-r border-white/[0.13] bg-[#0a0b0c]/90 p-5 transition-colors duration-200 sm:p-6 lg:p-7 ${service.available ? "hover:bg-[#101112]" : ""}`}
+            transition={{ delay: shouldReduceMotion ? 0 : index * 0.035, duration: shouldReduceMotion ? 0 : 0.3, ease: [0.23, 1, 0.32, 1] }}
+            className="grid grid-cols-1 items-start gap-4 py-6 md:grid-cols-12 md:gap-6 lg:gap-8 lg:py-8"
           >
-            <div className="mb-6 flex items-start justify-between gap-3">
-              <span className="text-[10px] font-medium tracking-[0.17em] text-[#A8B9FF]">{String(service.id).padStart(2, "0")}</span>
-              {!service.available && (
-                <span className="rounded-full border border-white/[0.15] px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.12em] text-[#AAA8A2]">Currently unavailable</span>
-              )}
+            <div className="flex flex-col gap-2 md:col-span-4">
+              <p className="font-display text-[10px] font-semibold uppercase tracking-[0.16em] text-[#7D7C77]">{String(service.id).padStart(2, "0")}</p>
+              <h3 className="font-display text-base font-bold uppercase leading-snug tracking-[-0.025em] text-[#F2F0EC] sm:text-lg">{service.title}</h3>
+              <div className="flex flex-col gap-1 text-xs font-medium leading-relaxed tabular-nums text-[#9B9994]">
+                {service.price && <p>{service.price} · Delivery {service.delivery}</p>}
+                {service.priceDetails && <>
+                  {service.priceDetails.map((price) => <p key={price}>{price}</p>)}
+                  <p>Delivery · {service.delivery}</p>
+                </>}
+              </div>
             </div>
 
-            <h3 className="text-lg font-medium leading-snug tracking-[-0.02em] text-[#F2F0EC] sm:text-xl">{service.title}</h3>
-            <p className="mt-3 text-[13px] leading-[1.7] text-[#AAA8A2]">{service.description}</p>
+            <div className="flex flex-col gap-3 md:col-span-6">
+              <p className="text-[14px] leading-[1.75] text-[#C8C5BE] [text-wrap:pretty]">{service.description}</p>
+              <details className="group/details">
+                <summary className="inline-flex min-h-10 cursor-pointer list-none items-center gap-2 text-xs font-semibold text-[#9B9994] transition-colors duration-150 hover:text-[#F2F0EC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2F0EC] [&::-webkit-details-marker]:hidden">
+                  Scope details
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" className="transition-transform duration-150 group-open/details:rotate-180" aria-hidden="true"><path d="m2 4.5 4 4 4-4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                </summary>
+                <ul className="mt-1 space-y-2 border-l border-[#4F4E4A] pl-4 text-xs leading-[1.7] text-[#9B9994]">
+                  {service.scope.map((detail) => <li key={detail} className="relative before:absolute before:-left-[9px] before:top-[0.7em] before:h-1 before:w-1 before:rounded-full before:bg-[#9B9994]">{detail}</li>)}
+                </ul>
+              </details>
+            </div>
 
-            {service.available ? (
-              <>
-                <div className="mt-6 grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-3 border-y border-white/[0.12] py-4">
-                  <div className="min-w-0">
-                    <span className="block text-[9px] font-medium uppercase tracking-[0.16em] text-[#92918C]">Price</span>
-                    {service.price && <p className="mt-1 text-[13px] font-medium leading-snug text-[#F2F0EC]">{service.price}</p>}
-                    {service.priceDetails?.map((price) => <p key={price} className="mt-1 text-[12px] font-medium leading-snug text-[#F2F0EC]">{price}</p>)}
-                  </div>
-                  <div className="min-w-0 border-l border-white/[0.12] pl-3">
-                    <span className="block text-[9px] font-medium uppercase tracking-[0.16em] text-[#92918C]">Delivery</span>
-                    <p className="mt-1 text-[12px] font-medium leading-snug text-[#F2F0EC]">{service.delivery}</p>
-                  </div>
-                </div>
-
-                <details className="group/details mt-4">
-                  <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-[11px] font-medium text-[#C4C2BC] transition-colors duration-200 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F7CFF] [&::-webkit-details-marker]:hidden">
-                    Scope details
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" className="transition-transform duration-200 group-open/details:rotate-180" aria-hidden="true"><path d="m2 4.5 4 4 4-4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                  </summary>
-                  <ul className="space-y-2 border-l border-white/[0.15] pb-1 pl-4 text-[11px] leading-[1.65] text-[#AAA8A2]">
-                    {service.scope.map((detail) => <li key={detail} className="relative before:absolute before:-left-[9px] before:top-[0.65em] before:h-1 before:w-1 before:rounded-full before:bg-[#A8B9FF]">{detail}</li>)}
-                  </ul>
-                </details>
-
-                <button
-                  type="button"
-                  onClick={() => onNavigate("contact", service.title)}
-                  className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 pt-5 text-xs font-medium text-[#C4C2BC] transition-colors duration-200 hover:text-[#A8B9FF] active:scale-[0.96] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F7CFF]"
-                >
-                  Get a Quote
-                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="transition-transform duration-200 group-hover:translate-x-1"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                </button>
-              </>
-            ) : (
-              <p className="mt-auto border-t border-white/[0.12] pt-4 text-[11px] leading-relaxed text-[#92918C]">This service is not currently accepting new projects.</p>
-            )}
+            <div className="md:col-span-2 md:flex md:justify-end">
+              <button
+                type="button"
+                onClick={() => onNavigate("contact", service.title)}
+                className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full border border-[#4F4E4A] px-4 text-[11px] font-semibold text-[#F2F0EC] transition-colors duration-150 hover:border-[#F2F0EC] hover:bg-[#1C1C20] active:scale-[0.96] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2F0EC]"
+              >
+                Get a Quote
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </button>
+            </div>
           </motion.article>
+        ))}
+
+        {services.filter((service) => !service.available).map((service) => (
+          <div key={service.id} className="grid grid-cols-1 items-center gap-2 py-4 md:grid-cols-12 md:gap-6">
+            <h3 className="font-display text-sm font-bold uppercase tracking-[-0.02em] text-[#7D7C77] md:col-span-4">{service.title}</h3>
+            <p className="text-xs font-medium text-[#7D7C77] md:col-span-8">Currently unavailable</p>
+          </div>
         ))}
       </div>
     </div>

@@ -11,27 +11,34 @@ import ContactPanel from "./panels/ContactPanel";
 
 function BotanicalBackdrop() {
   const foliage = "/manus-storage/fern-leaves.webp";
+
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-      <img
-        src={foliage}
-        alt=""
-        className="botanical-ribbon botanical-ribbon-left absolute -left-12 top-[5rem] h-[42rem] w-32 object-cover opacity-55 sm:-left-8 sm:w-44"
-        style={{ clipPath: "polygon(37% 0,69% 2%,96% 8%,79% 12%,49% 17%,39% 22%,57% 27%,89% 32%,100% 37%,79% 41%,47% 46%,35% 52%,52% 57%,83% 63%,95% 68%,73% 73%,48% 78%,39% 84%,59% 89%,86% 94%,100% 98%,72% 100%,0 100%,0 0)" }}
-      />
-      <img
-        src={foliage}
-        alt=""
-        className="botanical-ribbon botanical-ribbon-right absolute -right-14 top-[31%] h-[47rem] w-36 object-cover opacity-45 sm:-right-10 sm:w-48"
-        style={{ clipPath: "polygon(28% 0,61% 2%,91% 7%,100% 12%,72% 17%,48% 21%,39% 26%,58% 31%,84% 36%,97% 41%,71% 47%,43% 52%,33% 57%,55% 62%,86% 67%,100% 72%,76% 77%,50% 82%,41% 87%,61% 92%,90% 97%,74% 100%,0 100%,0 0)" }}
-      />
-      <img
-        src={foliage}
-        alt=""
-        className="botanical-ribbon botanical-ribbon-left absolute -left-10 top-[69%] h-[39rem] w-32 object-cover opacity-40 sm:-left-6 sm:w-40"
-        style={{ clipPath: "polygon(42% 0,73% 3%,100% 9%,79% 14%,50% 18%,37% 23%,58% 29%,87% 34%,97% 40%,72% 45%,46% 51%,34% 57%,56% 62%,88% 68%,100% 74%,74% 80%,49% 85%,40% 91%,64% 96%,84% 100%,0 100%,0 0)" }}
-      />
-    </div>
+    <>
+      <svg className="absolute h-0 w-0" aria-hidden="true" focusable="false">
+        <defs>
+          <clipPath id="foliage-upper-left" clipPathUnits="objectBoundingBox">
+            <path d="M 0 0 L .62 0 C .98 .14 .55 .34 .96 .54 C 1 .72 .52 .88 0 1 Z" />
+          </clipPath>
+          <clipPath id="foliage-mid-right" clipPathUnits="objectBoundingBox">
+            <path d="M 1 0 L .42 0 C .08 .16 .58 .38 .06 .6 C .02 .78 .46 .9 1 1 Z" />
+          </clipPath>
+          <clipPath id="foliage-lower-left" clipPathUnits="objectBoundingBox">
+            <path d="M 0 0 C .44 .12 .9 .26 .62 .46 C .4 .64 .98 .78 .5 .92 C .24 .97 .08 .99 0 1 Z" />
+          </clipPath>
+        </defs>
+      </svg>
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+        <div className="foliage-pass absolute -left-5 top-24 h-[55rem] w-36 opacity-50 sm:left-0 sm:w-40" style={{ clipPath: "url(#foliage-upper-left)" }}>
+          <img src={foliage} alt="" className="h-full w-full object-cover object-center" />
+        </div>
+        <div className="foliage-pass absolute -right-7 top-[72rem] h-[52rem] w-40 opacity-40 sm:right-0 sm:w-48" style={{ clipPath: "url(#foliage-mid-right)" }}>
+          <img src={foliage} alt="" className="h-full w-full object-cover object-center" />
+        </div>
+        <div className="foliage-pass absolute -left-5 top-[132rem] h-[50rem] w-36 opacity-35 sm:left-0 sm:w-44" style={{ clipPath: "url(#foliage-lower-left)" }}>
+          <img src={foliage} alt="" className="h-full w-full object-cover object-center" />
+        </div>
+      </div>
+    </>
   );
 }
 
@@ -70,7 +77,7 @@ export default function DashboardLayout() {
 
   const panels: Record<SectionId, ReactElement> = {
     home: <HomePanel onNavigate={handleNavigate} />,
-    about: <AboutPanel />,
+    about: <AboutPanel onNavigate={() => handleNavigate("contact")} />,
     work: <WorkPanel />,
     services: <ServicesPanel onNavigate={handleNavigate} />,
     process: <ProcessPanel />,
@@ -92,29 +99,29 @@ export default function DashboardLayout() {
   ];
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-[#08090a] text-[#F2F0EC]">
+    <div className="relative min-h-screen overflow-x-clip bg-[#0D0D0F] text-[#F2F0EC]">
       <a href="#main-content" className="skip-link">Skip to content</a>
       <BotanicalBackdrop />
       <div className="relative z-10">
         <Sidebar activeSection={activeSection} onNavigate={handleNavigate} />
-        <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-7xl px-4 sm:px-7 lg:px-10">
+        <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-7xl px-5 sm:px-8 xl:px-10">
           {orderedSections.map((section, index) => (
             <section
               key={section.id}
               id={section.id}
               data-portfolio-section={section.id}
               aria-label={section.id === "home" ? "Introduction" : undefined}
-              className={`portfolio-section ${index === 0 ? "flex min-h-[calc(100svh-8rem)] items-center py-16 sm:py-20" : "border-t border-white/[0.09] py-20 sm:py-24 lg:py-28"}`}
+              className={`portfolio-section relative ${index === 0 ? "home-section py-8 sm:py-10 lg:py-12" : "border-t border-[#26262A] py-16 sm:py-20 lg:py-24"}`}
             >
               <div className="relative z-10 w-full">{section.content}</div>
             </section>
           ))}
-          <footer className="flex flex-col gap-3 border-t border-white/[0.09] py-7 text-xs text-[#92918C] sm:flex-row sm:items-center sm:justify-between">
+          <footer className="flex flex-col gap-3 border-t border-[#26262A] py-6 text-xs text-[#9B9994] sm:flex-row sm:items-center sm:justify-between">
             <span>© {new Date().getFullYear()} Soltan Lucian</span>
             <button
               type="button"
               onClick={() => handleNavigate("home")}
-              className="flex min-h-11 w-fit items-center gap-2 text-left transition-colors duration-200 hover:text-[#F2F0EC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F7CFF]"
+              className="inline-flex min-h-11 w-fit items-center gap-2 text-left transition-colors duration-150 hover:text-[#F2F0EC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2F0EC]"
             >
               Back to top
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
