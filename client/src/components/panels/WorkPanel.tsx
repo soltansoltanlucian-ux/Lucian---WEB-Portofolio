@@ -10,6 +10,7 @@ interface Project {
   image: string;
   fullImage?: string;
   liveUrl?: string;
+  imageFit?: "top" | "center";
 }
 
 const projects: Project[] = [
@@ -18,10 +19,11 @@ const projects: Project[] = [
   { id: 2, title: "Legenda Real Estate", category: "Website Design", year: "2024", image: "/manus-storage/portfolio_legenda.webp", fullImage: "/manus-storage/portfolio_legenda_full.webp" },
   { id: 3, title: "Poster Design Collection", category: "Advertising Posters", year: "2025", image: "/manus-storage/portfolio_posters.webp" },
   { id: 4, title: "ARCHIVE Fashion App", category: "UI/UX Design", year: "2026", image: "/manus-storage/portfolio_archive.webp" },
+  { id: 6, title: "Casa Dreaptă", category: "Website Design", year: "2026", image: "/manus-storage/casa_dreapta_fullpage.webp", fullImage: "/manus-storage/casa_dreapta_fullpage.webp", imageFit: "top" },
 ];
 
-const desktopSpans = ["md:col-span-12", "md:col-span-7", "md:col-span-5", "md:col-span-5", "md:col-span-7"];
-const desktopRatios = ["aspect-[16/9]", "aspect-[16/10]", "aspect-[4/5]", "aspect-[4/3]", "aspect-[16/10]"];
+const desktopSpans = ["md:col-span-12", "md:col-span-7", "md:col-span-5", "md:col-span-5", "md:col-span-7", "md:col-span-12"];
+const desktopRatios = ["aspect-[16/9]", "aspect-[16/10]", "aspect-[4/5]", "aspect-[4/3]", "aspect-[16/10]", "aspect-[16/9]"];
 
 export default function WorkPanel() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
@@ -91,7 +93,7 @@ export default function WorkPanel() {
       >
         <h2 className="font-display text-[clamp(2rem,4vw,3.5rem)] font-bold uppercase leading-none tracking-[-0.055em] text-[#F2F0EC] md:col-span-7 [text-wrap:balance]">Selected Work</h2>
         <p className="max-w-prose text-sm leading-[1.7] text-[#9B9994] md:col-span-5 sm:text-[15px]">
-          Five recent projects across packaging, product landing pages, web design, advertising posters, and mobile UI/UX.
+          Six selected projects across packaging, product landing pages, web design, advertising posters, and mobile UI/UX.
         </p>
       </motion.div>
 
@@ -114,7 +116,7 @@ export default function WorkPanel() {
                 src={project.image}
                 alt={`${project.title} — ${project.category}`}
                 loading={index === 0 ? "eager" : "lazy"}
-                className={`block h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.025] ${desktopRatios[index]} ${project.id === 5 ? "object-top" : ""}`}
+                className={`block h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.025] ${desktopRatios[index]} ${project.imageFit === "top" || project.id === 5 ? "object-top" : ""}`}
               />
               <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-[#0D0D0F]/45 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
                 <span className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/40 bg-[#0D0D0F]/60 px-5 text-xs font-semibold text-white backdrop-blur-sm">
