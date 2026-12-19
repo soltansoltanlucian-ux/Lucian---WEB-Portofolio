@@ -19,7 +19,7 @@ const projects: Project[] = [
   { id: 2, title: "Legenda Real Estate", category: "Website Design", year: "2024", image: "/manus-storage/portfolio_legenda.webp", fullImage: "/manus-storage/portfolio_legenda_full.webp" },
   { id: 3, title: "Poster Design Collection", category: "Advertising Posters", year: "2025", image: "/manus-storage/portfolio_posters.webp" },
   { id: 4, title: "ARCHIVE Fashion App", category: "UI/UX Design", year: "2026", image: "/manus-storage/portfolio_archive.webp" },
-  { id: 6, title: "Casa Dreaptă", category: "Website Design", year: "2026", image: "/manus-storage/casa_dreapta_fullpage.webp", fullImage: "/manus-storage/casa_dreapta_fullpage.webp", imageFit: "top" },
+  { id: 6, title: "Casa Dreaptă", category: "Website Design for Construction", year: "2026", image: "/manus-storage/casa_dreapta_preview.webp", fullImage: "/manus-storage/casa_dreapta_fullpage.webp", liveUrl: "https://casadreapta.netlify.app/" },
 ];
 
 const desktopSpans = ["md:col-span-12", "md:col-span-7", "md:col-span-5", "md:col-span-5", "md:col-span-7", "md:col-span-12"];
