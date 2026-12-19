@@ -41,10 +41,17 @@ export default function Sidebar({ activeSection, onNavigate }: SidebarProps) {
         <button
           type="button"
           onClick={() => onNavigate("home")}
-          className="inline-flex min-h-11 shrink-0 items-center rounded-sm font-display text-[15px] font-bold uppercase tracking-[-0.025em] text-[#F2F0EC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2F0EC] sm:text-base"
+          className="inline-flex min-h-11 shrink-0 items-center gap-2.5 rounded-sm font-display text-[15px] font-bold uppercase tracking-[-0.025em] text-[#F2F0EC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2F0EC] sm:text-base"
           aria-label="Lucian Soltan — Home"
         >
-          LUCIAN SOLTAN
+          <svg aria-hidden="true" focusable="false" className="h-9 w-9 shrink-0" viewBox="0 0 48 48" fill="#82B989">
+            <g transform="translate(4.2 6) scale(0.037) translate(-424 -485)">
+              <path d="M424 485h322l131 542-453 339V485z" />
+              <path d="M855 485h641v180l-531 226-110-61z" />
+              <path d="M766 1288l290-232 440-8v386H766z" />
+            </g>
+          </svg>
+          <span>LUCIAN SOLTAN</span>
         </button>
         <nav aria-label="Primary navigation" className="hidden items-center gap-3 md:flex lg:gap-5">
           {desktopNav}
